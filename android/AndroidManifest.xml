@@ -9,6 +9,10 @@
 
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <!-- Сохранение скачанных APK в общую папку Download/Soap (Android 2.3–9):
+         её читает системный установщик. На Android 10+ работает content://. -->
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE"
+        android:maxSdkVersion="28" />
     <!-- Android 7.0: установка APK через установщик с content:// URI -->
     <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
 
