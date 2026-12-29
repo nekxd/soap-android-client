@@ -597,6 +597,68 @@ pub fn fetch_request(req: &UpstreamRequest<'_>) -> Result<UpstreamResponse, Upst
     fetch(req.url, req.method, req.headers, req.body)
 }
 
+/// Быстрый GET с таймаутами для служебных запросов (погода, курсы, новости).
+/// Возвращает тело ответа при статусе 200.
+pub fn quick_get(
+    url: &str,
+    headers: &[(String, String)],
+    connect: Duration,
+    read: Duration,
+) -> Result<Vec<u8>, UpstreamError> {
+    let parsed = parse_url(url)?;
+    let addrs = resolve_host(&parsed.host, parsed.port)?;
+    let mut stream = connect_any(&addrs, connect)?;
+    let _ = stream.set_nodelay(true);
+    let _ = stream.set_read_timeout(Some(read));
+    let _ = stream.set_write_timeout(Some(connect));
+    let mut boxed: Box<dyn ReadWrite> = if parsed.scheme == "https" {
+        let server_host = parsed
+            .host
+            .trim_start_matches('[')
+            .trim_end_matches(']')
+            .to_string();
+        let server_name = ServerName::try_from(server_host)
+            .map_err(|e| UpstreamError::Tls(format!("некорректное имя сервера: {e}")))?;
+        let conn = ClientConnection::new(tls_config(), server_name)
+            .map_err(|e| UpstreamError::Tls(e.to_string()))?;
+        Box::new(StreamOwned::new(conn, stream))
+    } else {
+        Box::new(stream)
+    };
+    let mut head = format!(
+        "GET {} HTTP/1.1\r\nHost: {}\r\nConnection: close\r\nUser-Agent: {DEFAULT_UA}\r\nAccept: */*\r\nAccept-Encoding: identity\r\n",
+        parsed.path, parsed.host_header
+    );
+    for (name, value) in headers {
+        let name = name.trim();
+        if name.is_empty()
+            || name.eq_ignore_ascii_case("host")
+            || name.eq_ignore_ascii_case("user-agent")
+            || name.eq_ignore_ascii_case("connection")
+            || name.eq_ignore_ascii_case("accept")
+            || name.eq_ignore_ascii_case("accept-encoding")
+        {
+            continue;
+        }
+        head.push_str(&format!("{name}: {}\r\n", value.replace(['\r', '\n'], " ")));
+    }
+    head.push_str("\r\n");
+    map_io(boxed.write_all(head.as_bytes()))?;
+    map_io(boxed.flush())?;
+    let mut reader = BufReader::with_capacity(16 * 1024, boxed);
+    let (status, _headers) = read_head(&mut reader)?;
+    let mut limited = reader.take((MAX_BODY_BYTES + 1) as u64);
+    let mut body = Vec::new();
+    map_io(limited.read_to_end(&mut body))?;
+    if body.len() > MAX_BODY_BYTES {
+        return Err(UpstreamError::TooLarge);
+    }
+    if status != 200 {
+        return Err(UpstreamError::Protocol(format!("HTTP {status}")));
+    }
+    Ok(body)
+}
+
 /// Ответ upstream-сервера, прочитанный в память.
 pub struct UpstreamResponse {
     pub status: u16,
