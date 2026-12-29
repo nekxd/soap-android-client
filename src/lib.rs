@@ -15,10 +15,13 @@ mod android_compat;
 pub mod account;
 pub mod core;
 pub mod download;
+pub mod feeds;
 pub mod proxy;
 pub mod settings;
 pub mod theme;
 pub mod tls;
+pub mod ui;
+pub mod jni_ui;
 
 use core::Core;
 use jni::objects::{JClass, JString};
@@ -31,24 +34,27 @@ use std::sync::{Mutex, OnceLock};
 
 static SERVER: OnceLock<Mutex<Option<RunningServer>>> = OnceLock::new();
 
-fn server_slot() -> &'static Mutex<Option<RunningServer>> {
+pub(crate) fn server_slot() -> &'static Mutex<Option<RunningServer>> {
     SERVER.get_or_init(|| Mutex::new(None))
 }
 
-fn jstring_to_rust(env: &mut JNIEnv, value: &JString) -> String {
+pub(crate) fn jstring_to_rust(env: &mut JNIEnv, value: &JString) -> String {
+    if value.is_null() {
+        return String::new();
+    }
     env.get_string(value)
         .map(|s| s.into())
         .unwrap_or_default()
 }
 
-fn rust_to_jstring(env: &mut JNIEnv, value: &str) -> jstring {
+pub(crate) fn rust_to_jstring(env: &mut JNIEnv, value: &str) -> jstring {
     env.new_string(value)
         .map(|s| s.into_raw())
         .unwrap_or(std::ptr::null_mut())
 }
 
 /// Выполняет `f` с доступом к ядру, пока сервер запущен.
-fn with_core<T>(default: T, f: impl FnOnce(&Core) -> T) -> T {
+pub(crate) fn with_core<T>(default: T, f: impl FnOnce(&Core) -> T) -> T {
     let Ok(slot) = server_slot().lock() else {
         return default;
     };
