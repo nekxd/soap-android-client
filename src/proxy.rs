@@ -243,6 +243,43 @@ fn route(state: &AppState, req: &IncomingRequest) -> LocalResponse {
                     ),
                 )
             }
+            // Загрузка внешних картинок/мелочей для нативного UI через Rust-TLS:
+            // /__holo/fetch?url=<http(s)-URL>. Отдаём только успешные ответы до 3 МБ.
+            // ???????? ??????? ???????? ??? ????????? UI ????? Rust-TLS:
+            // /__holo/fetch/<url-encoded URL> (????, ? ?? query: ????? ??????????
+            // ?? ?????? ???????? ? URL-??????? query_param).
+            other if other.starts_with("fetch/") => {
+                let url = percent_decode_path(&other["fetch/".len()..]);
+                if !(url.starts_with("http://") || url.starts_with("https://")) {
+                    return LocalResponse::text(400, "text/plain; charset=utf-8", "Bad Request");
+                }
+                let parsed = match tls::parse_url(&url) {
+                    Ok(p) => p,
+                    Err(_) => return LocalResponse::text(400, "text/plain; charset=utf-8", "Bad Request"),
+                };
+                let instance = state.instance_origin();
+                let headers: Vec<(String, String)> = vec![
+                    ("User-Agent".into(), format!("{USER_AGENT_ANDROID} Soap/{}", state.core.version)),
+                    ("Accept".into(), "image/*,*/*".into()),
+                    ("Accept-Encoding".into(), "identity".into()),
+                    ("Referer".into(), format!("{instance}/")),
+                ];
+                match tls::fetch(&parsed, "GET", &headers, &[]) {
+                    Ok(resp) if resp.status == 200 && resp.body.len() <= 3 * 1024 * 1024 => {
+                        let content_type = resp
+                            .header("content-type")
+                            .unwrap_or("application/octet-stream")
+                            .to_string();
+                        LocalResponse {
+                            status: 200,
+                            content_type,
+                            extra_headers: vec![("Cache-Control".into(), "max-age=3600".into())],
+                            body: resp.body,
+                        }
+                    }
+                    _ => LocalResponse::text(502, "text/plain; charset=utf-8", "Bad Gateway"),
+                }
+            }
             // Статический ассет приложения: имя — только из белого списка.
             other => {
                 let asset = other.strip_prefix("asset/").and_then(theme::embedded_asset);
@@ -367,6 +404,31 @@ fn percent_decode(input: &str) -> String {
             }
             b'+' => {
                 out.push(b' ');
+                i += 1;
+            }
+            b => {
+                out.push(b);
+                i += 1;
+            }
+        }
+    }
+    String::from_utf8_lossy(&out).into_owned()
+}
+
+/// ?????????? %XX ? ???? (???? ???????? ??????).
+pub fn percent_decode_path(input: &str) -> String {
+    let bytes = input.as_bytes();
+    let mut out = Vec::with_capacity(bytes.len());
+    let mut i = 0;
+    while i < bytes.len() {
+        match bytes[i] {
+            b'%' if i + 2 < bytes.len() => {
+                if let (Some(hi), Some(lo)) = (hex_val(bytes[i + 1]), hex_val(bytes[i + 2])) {
+                    out.push(hi * 16 + lo);
+                    i += 3;
+                    continue;
+                }
+                out.push(b'%');
                 i += 1;
             }
             b => {
@@ -936,6 +998,19 @@ mod tests {
         // Поиск по софту без store: не редиректим, чтобы не потерять запрос.
         let r = route(&state, &get("/soft.html?q=clock", &[]));
         assert_ne!(r.status, 302);
+    }
+
+    #[test]
+    fn fetch_route_decodes_path_and_rejects_bad_urls() {
+        let state = test_state("fetch");
+        // ?? http(s) ? ????? ? 400.
+        assert_eq!(route(&state, &get("/__holo/fetch/ftp%3A%2F%2Fexample.org%2Fa", &[])).status, 400);
+        assert_eq!(route(&state, &get("/__holo/fetch/", &[])).status, 400);
+        assert_eq!(route(&state, &get("/__holo/fetch/not-a-url", &[])).status, 400);
+        // ?????????? http-URL ? ????????? ????? ? ?? 400/404, ? 502 (????).
+        let r = route(&state, &get("/__holo/fetch/http%3A%2F%2F127.0.0.1%3A9%2Ficon.png", &[]));
+        assert_eq!(r.status, 502);
+        assert_eq!(percent_decode_path("https%3A%2F%2Fsoap.ynd.su%2Fa+b.png%3Fx%3D1"), "https://soap.ynd.su/a+b.png?x=1");
     }
 
     #[test]
