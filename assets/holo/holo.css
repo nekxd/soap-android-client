@@ -1,0 +1,2692 @@
+/* Soap Holo — встроенная Holo-тема для soap.ynd.su.
+   Сгенерировано scripts/build_legacy_css.py из scripts/holo-modern.css
+   и scripts/holo-legacy-fixes.css. Совместимо с WebKit Android 2.3:
+   без CSS-переменных, flexbox и grid; с -webkit-префиксами и старым
+   синтаксисом -webkit-gradient(). Палитра и приёмы — по holo-web (MIT). */
+
+/* ==========================================================================
+   Soap Holo — встроенная тема для soap.ynd.su
+   --------------------------------------------------------------------------
+   Тема вдохновлена Android Holo Dark (Android 4.x):
+     • тёмные поверхности #0a0e13 / #111920 / #16202b
+     • фирменный Holo Blue #33b5e5 и его оттенки
+     • тонкие синие подчёркивания, верхние панели с градиентом
+     • Roboto, синие акценты, зелёный #99cc00 и красный #ff5252
+   CSS внедряется прокси-ядром на Rust в каждую HTML-страницу soap.ynd.su.
+   Все правила привязаны к html.soap-holo, поэтому при выключенной теме
+   страницы выглядят ровно так, как задумано авторами сайта.
+   ========================================================================== */
+
+html.soap-holo {
+  background: #0a0e13 !important;
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: rgba(51, 181, 229, 0.22);
+}
+
+html.soap-holo body {
+  margin: 0 !important;
+  padding: 0 !important;
+  min-width: 0 !important;
+  max-width: none !important;
+  width: 100% !important;
+  color: #e8eef4 !important;
+  font-family: Roboto, "Segoe UI", "Helvetica Neue", Arial, sans-serif !important;
+  font-size: 14px !important;
+  line-height: 1.45 !important;
+  background: -webkit-gradient(linear, left top, left bottom, from(#0c131a), color-stop(42%, #0a0e13), to(#080b0f)) !important;
+  background: linear-gradient(180deg, #0c131a 0%, #0a0e13 42%, #080b0f 100%) !important;
+  background-attachment: fixed !important;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+}
+
+html.soap-holo *,
+html.soap-holo *::before,
+html.soap-holo *::after {
+  -webkit-box-sizing: border-box;
+  box-sizing: border-box;
+}
+
+html.soap-holo ::selection {
+  background: rgba(51, 181, 229, 0.38);
+  color: #ffffff;
+}
+
+html.soap-holo ::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+html.soap-holo ::-webkit-scrollbar-track {
+  background: transparent;
+}
+html.soap-holo ::-webkit-scrollbar-thumb {
+  background: rgba(51, 181, 229, 0.75);
+  -webkit-border-radius: 2px;
+  border-radius: 2px;
+}
+
+html.soap-holo a {
+  color: #66d3f0 !important;
+  text-decoration: none !important;
+}
+html.soap-holo a:active {
+  color: #ffffff !important;
+}
+html.soap-holo img {
+  max-width: 100%;
+  height: auto;
+  border-style: none;
+}
+html.soap-holo b,
+html.soap-holo strong {
+  color: #f2f7fb;
+}
+
+/* Служебная верхняя панель сайта и большие «шапки-логотипы» дублируют
+   нативный ActionBar приложения — прячем их. */
+html.soap-holo #soapTop,
+html.soap-holo .pg-header,
+html.soap-holo .top-header,
+html.soap-holo .m-header,
+html.soap-holo .m-subbar {
+  display: none !important;
+}
+
+/* Общие элементарные контролы в стиле Holo Dark */
+html.soap-holo input[type="text"],
+html.soap-holo input[type="search"],
+html.soap-holo input[type="password"],
+html.soap-holo input[type="email"],
+html.soap-holo input[type="number"],
+html.soap-holo input:not([type]),
+html.soap-holo textarea,
+html.soap-holo select {
+  background: #0b131a !important;
+  color: #e8eef4 !important;
+  border: 1px solid #2b4052 !important;
+  border-bottom: 2px solid #33b5e5 !important;
+  -webkit-border-radius: 2px 2px 0 0 !important;
+  border-radius: 2px 2px 0 0 !important;
+  padding: 8px 10px !important;
+  font-family: Roboto, "Segoe UI", "Helvetica Neue", Arial, sans-serif !important;
+  font-size: 14px !important;
+  line-height: 1.3 !important;
+  outline: none !important;
+  -webkit-box-shadow: none !important;
+  box-shadow: none !important;
+  caret-color: #33b5e5;
+  -webkit-appearance: none;
+  appearance: none;
+}
+html.soap-holo input::placeholder,
+html.soap-holo textarea::placeholder {
+  color: #74899b !important;
+  opacity: 1;
+}
+html.soap-holo input:focus,
+html.soap-holo textarea:focus,
+html.soap-holo select:focus {
+  border-color: #3c5a72 !important;
+  border-bottom-color: #66d3f0 !important;
+  -webkit-box-shadow: 0 0 0 1px rgba(51, 181, 229, 0.22) !important;
+  box-shadow: 0 0 0 1px rgba(51, 181, 229, 0.22) !important;
+}
+html.soap-holo input[type="checkbox"],
+html.soap-holo input[type="radio"] {
+  accent-color: #33b5e5;
+}
+
+/* Кнопки */
+html.soap-holo .btn,
+html.soap-holo button.btn,
+html.soap-holo button[type="submit"],
+html.soap-holo input[type="submit"] {
+  display: inline-block;
+  background: -webkit-gradient(linear, left top, left bottom, from(#4fc3f7), to(#29a9da)) !important;
+  background: linear-gradient(180deg, #4fc3f7 0%, #29a9da 100%) !important;
+  color: #04161f !important;
+  border: 1px solid #1b8fbd !important;
+  -webkit-border-radius: 2px !important;
+  border-radius: 2px !important;
+  padding: 8px 15px !important;
+  min-height: 36px;
+  font-family: Roboto, "Segoe UI", "Helvetica Neue", Arial, sans-serif !important;
+  font-size: 12.5px !important;
+  font-weight: 700 !important;
+  line-height: 1.25 !important;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  text-decoration: none !important;
+  text-shadow: none !important;
+  cursor: pointer;
+  -webkit-box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 1px 3px rgba(0, 0, 0, 0.4) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 1px 3px rgba(0, 0, 0, 0.4) !important;
+  -webkit-appearance: none;
+  appearance: none;
+}
+html.soap-holo .btn:hover,
+html.soap-holo button.btn:hover,
+html.soap-holo input[type="submit"]:hover {
+  background: -webkit-gradient(linear, left top, left bottom, from(#66d0f7), to(#33b5e5)) !important;
+  background: linear-gradient(180deg, #66d0f7 0%, #33b5e5 100%) !important;
+  color: #04161f !important;
+}
+html.soap-holo .btn:active,
+html.soap-holo button.btn:active,
+html.soap-holo input[type="submit"]:active,
+html.soap-holo .btn:focus {
+  background: -webkit-gradient(linear, left top, left bottom, from(#0099cc), to(#0088b8)) !important;
+  background: linear-gradient(180deg, #0099cc 0%, #0088b8 100%) !important;
+  color: #ffffff !important;
+  outline: none !important;
+}
+html.soap-holo .btn.gray {
+  background: #263543 !important;
+  border-color: #34495c !important;
+  color: #c7d5e0 !important;
+  -webkit-box-shadow: none !important;
+  box-shadow: none !important;
+}
+html.soap-holo .btn.small {
+  padding: 6px 11px !important;
+  min-height: 30px;
+  font-size: 11px !important;
+}
+html.soap-holo .btn[disabled] {
+  opacity: 0.5;
+  cursor: default;
+}
+
+/* Футер служебных страниц */
+html.soap-holo .pg-footer,
+html.soap-holo .footer {
+  clear: both;
+  max-width: 760px;
+  margin: 14px auto 0 !important;
+  padding: 16px 14px 26px !important;
+  background: transparent !important;
+  border: none !important;
+  border-top: 1px solid #1b2833 !important;
+  color: #6f8598 !important;
+  font-family: Roboto, "Segoe UI", "Helvetica Neue", Arial, sans-serif !important;
+  font-size: 11.5px !important;
+  line-height: 1.75 !important;
+  text-align: center !important;
+}
+html.soap-holo .pg-footer a,
+html.soap-holo .footer a,
+html.soap-holo .pg-footer-nav a,
+html.soap-holo .pg-footer-links a {
+  color: #6fb9dd !important;
+  text-decoration: none !important;
+  margin: 0 3px;
+  white-space: nowrap;
+}
+html.soap-holo .pg-footer a:active,
+html.soap-holo .footer a:active {
+  color: #ffffff !important;
+}
+html.soap-holo .pg-footer-links {
+  margin-bottom: 8px !important;
+}
+
+/* Хлебные крошки */
+html.soap-holo .pg-crumbs {
+  background: rgba(13, 20, 27, 0.72) !important;
+  border-bottom: 1px solid #1b2833 !important;
+  color: #8fa3b4 !important;
+  font-family: Roboto, "Segoe UI", "Helvetica Neue", Arial, sans-serif !important;
+  font-size: 11.5px !important;
+  line-height: 1.5 !important;
+  padding: 8px 12px !important;
+}
+html.soap-holo .pg-crumbs-inner {
+  max-width: 740px !important;
+  margin: 0 auto !important;
+  padding: 0 !important;
+}
+html.soap-holo .pg-crumbs a {
+  color: #6fb9dd !important;
+  text-decoration: none !important;
+}
+html.soap-holo .pg-crumbs-right {
+  color: #7d92a4 !important;
+}
+
+/* Всплывающие окна самого сайта (soapAlert / soapConfirm / soapPrompt) */
+html.soap-holo .sdlg-bg {
+  background: rgba(0, 0, 0, 0.72) !important;
+}
+html.soap-holo .sdlg {
+  background: #141d26 !important;
+  border: 1px solid #2b4052 !important;
+  -webkit-border-radius: 3px !important;
+  border-radius: 3px !important;
+  -webkit-box-shadow: 0 10px 34px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(51, 181, 229, 0.16) !important;
+  box-shadow: 0 10px 34px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(51, 181, 229, 0.16) !important;
+  color: #e8eef4 !important;
+  font-family: Roboto, "Segoe UI", "Helvetica Neue", Arial, sans-serif !important;
+  overflow: hidden;
+}
+html.soap-holo .sdlg-head {
+  height: auto !important;
+  line-height: 1.4 !important;
+  padding: 12px 42px 12px 14px !important;
+  background: -webkit-gradient(linear, left top, left bottom, from(#1d2a37), to(#16202b)) !important;
+  background: linear-gradient(180deg, #1d2a37 0%, #16202b 100%) !important;
+  border-bottom: 2px solid #33b5e5 !important;
+  color: #ffffff !important;
+  font-family: Roboto, "Segoe UI", "Helvetica Neue", Arial, sans-serif !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+html.soap-holo .sdlg-x {
+  top: 6px !important;
+  right: 6px !important;
+  width: 30px !important;
+  height: 30px !important;
+  line-height: 28px !important;
+  background: transparent !important;
+  border: none !important;
+  -webkit-border-radius: 2px;
+  border-radius: 2px;
+  color: #9fb3c4 !important;
+  font-size: 20px !important;
+  font-weight: 400 !important;
+}
+html.soap-holo .sdlg-x:hover {
+  background: rgba(255, 255, 255, 0.08) !important;
+  color: #ffffff !important;
+}
+html.soap-holo .sdlg-body {
+  background: #141d26 !important;
+  color: #b9c6d2 !important;
+  padding: 16px !important;
+}
+html.soap-holo .sdlg-text {
+  color: #cbd7e2 !important;
+  font-family: Roboto, "Segoe UI", "Helvetica Neue", Arial, sans-serif !important;
+  font-size: 14px !important;
+  line-height: 1.55 !important;
+}
+html.soap-holo .sdlg-inp {
+  background: #0b131a !important;
+  border: 1px solid #2b4052 !important;
+  border-bottom: 2px solid #33b5e5 !important;
+  -webkit-border-radius: 2px !important;
+  border-radius: 2px !important;
+  color: #ffffff !important;
+  padding: 9px 10px !important;
+  font-family: Roboto, "Segoe UI", "Helvetica Neue", Arial, sans-serif !important;
+  font-size: 14px !important;
+}
+html.soap-holo .sdlg-inp:focus {
+  border-bottom-color: #66d3f0 !important;
+  -webkit-box-shadow: none !important;
+  box-shadow: none !important;
+}
+html.soap-holo .sdlg-btns {
+  border-top: 1px solid #263747 !important;
+  padding-top: 12px !important;
+}
+html.soap-holo .sdlg-btn {
+  min-width: 0 !important;
+  height: auto !important;
+  margin-left: 4px !important;
+  padding: 8px 12px !important;
+  background: transparent !important;
+  border: none !important;
+  -webkit-border-radius: 2px !important;
+  border-radius: 2px !important;
+  -webkit-box-shadow: none !important;
+  box-shadow: none !important;
+  color: #4fc3f7 !important;
+  font-family: Roboto, "Segoe UI", "Helvetica Neue", Arial, sans-serif !important;
+  font-size: 12.5px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+html.soap-holo .sdlg-btn:hover,
+html.soap-holo .sdlg-btn:focus {
+  background: rgba(51, 181, 229, 0.14) !important;
+  border-color: transparent !important;
+  outline: none !important;
+}
+html.soap-holo .soap-maint-bar {
+  background: #2a2110 !important;
+  border-bottom: 1px solid #5a4315 !important;
+  color: #ffcf70 !important;
+  font-family: Roboto, "Segoe UI", "Helvetica Neue", Arial, sans-serif !important;
+  font-size: 12px !important;
+  padding: 8px 12px !important;
+}
+html.soap-holo .soap-maint-bar a {
+  color: #66d3f0 !important;
+}
+
+@-webkit-keyframes sh-spin {
+  to {
+    -webkit-transform: rotate(360deg);
+    transform: rotate(360deg);
+  }
+}
+@keyframes sh-spin {
+  to {
+    -webkit-transform: rotate(360deg);
+    transform: rotate(360deg);
+  }
+}
+@-webkit-keyframes sh-fade {
+  from {
+    opacity: 0;
+    -webkit-transform: translateY(3px);
+    transform: translateY(3px);
+  }
+  to {
+    opacity: 1;
+    -webkit-transform: none;
+    transform: none;
+  }
+}
+@keyframes sh-fade {
+  from {
+    opacity: 0;
+    -webkit-transform: translateY(3px);
+    transform: translateY(3px);
+  }
+  to {
+    opacity: 1;
+    -webkit-transform: none;
+    transform: none;
+  }
+}
+
+/* ==========================================================================
+   1. ГЛАВНАЯ (m.html)
+   ========================================================================== */
+
+html.soap-holo[data-sh-page="home"] body {
+  padding: 0 10px 26px !important;
+  max-width: 760px !important;
+  margin: 0 auto !important;
+}
+
+/* Герой-блок поиска */
+html.soap-holo .m-search-wrap {
+  position: relative;
+  margin: 10px 0 0 !important;
+  padding: 14px 12px 13px !important;
+  background: -webkit-gradient(linear, left top, left bottom, from(#173c58), color-stop(46%, #112737), to(#101a23)) !important;
+  background: linear-gradient(180deg, #173c58 0%, #112737 46%, #101a23 100%) !important;
+  border: 1px solid #2a4d67 !important;
+  border-bottom: 2px solid #33b5e5 !important;
+  -webkit-border-radius: 3px !important;
+  border-radius: 3px !important;
+  -webkit-box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4) !important;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4) !important;
+}
+html.soap-holo .m-search-wrap::before {
+  content: "ПОИСК ПО ИНТЕРНЕТУ";
+  display: block;
+  margin: 0 0 9px 1px;
+  color: #66d3f0;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+}
+html.soap-holo .m-search-row {
+  display: block;
+  margin: 0 !important;
+}
+html.soap-holo .m-search-input {
+  min-width: 0;
+  height: 44px !important;
+  padding: 0 12px !important;
+  background: #091219 !important;
+  color: #ffffff !important;
+  border: 1px solid #2c4a60 !important;
+  border-bottom: 2px solid #33b5e5 !important;
+  -webkit-border-radius: 2px !important;
+  border-radius: 2px !important;
+  font-family: Roboto, "Segoe UI", "Helvetica Neue", Arial, sans-serif !important;
+  font-size: 16px !important;
+  line-height: 42px !important;
+}
+html.soap-holo .m-search-input:focus {
+  border-color: #3e6a86 !important;
+  border-bottom-color: #66d3f0 !important;
+}
+html.soap-holo .m-search-btn {
+  height: 44px !important;
+  min-width: 86px;
+  padding: 0 16px !important;
+  background: -webkit-gradient(linear, left top, left bottom, from(#4fc3f7), to(#29a9da)) !important;
+  background: linear-gradient(180deg, #4fc3f7 0%, #29a9da 100%) !important;
+  color: #04161f !important;
+  border: 1px solid #1b8fbd !important;
+  -webkit-border-radius: 2px !important;
+  border-radius: 2px !important;
+  font-family: Roboto, "Segoe UI", "Helvetica Neue", Arial, sans-serif !important;
+  font-size: 12.5px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  -webkit-box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), 0 1px 4px rgba(0, 0, 0, 0.45) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), 0 1px 4px rgba(0, 0, 0, 0.45) !important;
+}
+html.soap-holo .m-search-btn:active {
+  background: -webkit-gradient(linear, left top, left bottom, from(#0099cc), to(#0088b8)) !important;
+  background: linear-gradient(180deg, #0099cc 0%, #0088b8 100%) !important;
+  color: #ffffff !important;
+}
+html.soap-holo .m-search-lens {
+  display: none !important;
+}
+html.soap-holo .m-search-hints {
+  margin-top: 10px !important;
+  color: #b3c7d7 !important;
+  font-size: 12px !important;
+  line-height: 1.55 !important;
+}
+html.soap-holo .m-search-hints-t {
+  color: #ffffff !important;
+  font-weight: 700 !important;
+  margin-right: 4px;
+}
+html.soap-holo .m-search-hints a {
+  color: #66d3f0 !important;
+  text-decoration: none !important;
+  border-bottom: 1px dashed rgba(102, 211, 240, 0.45);
+  padding-bottom: 1px;
+}
+html.soap-holo .m-search-sep {
+  color: #5e7f97 !important;
+  margin: 0 4px !important;
+}
+
+/* Карточки-секции */
+html.soap-holo .m-sec-title {
+  margin: 12px 0 0 !important;
+  padding: 10px 12px !important;
+  background: -webkit-gradient(linear, left top, left bottom, from(#1d2a37), to(#16202b)) !important;
+  background: linear-gradient(180deg, #1d2a37 0%, #16202b 100%) !important;
+  color: #ffffff !important;
+  border: 1px solid #2a3c4d !important;
+  border-left: 3px solid #33b5e5 !important;
+  border-bottom: none !important;
+  -webkit-border-radius: 3px 3px 0 0 !important;
+  border-radius: 3px 3px 0 0 !important;
+  font-family: Roboto, "Segoe UI", "Helvetica Neue", Arial, sans-serif !important;
+  font-size: 12.5px !important;
+  font-weight: 700 !important;
+  line-height: 1.35 !important;
+  letter-spacing: 0.065em;
+  text-transform: uppercase;
+  -webkit-box-shadow: none !important;
+  box-shadow: none !important;
+}
+html.soap-holo .m-sec-title a,
+html.soap-holo .m-sec-title a.m-sec-sublink {
+  color: #66d3f0 !important;
+  font-size: 10.5px !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.02em;
+  text-transform: none;
+  margin-left: 8px !important;
+  border-bottom: 1px dashed rgba(102, 211, 240, 0.45);
+}
+html.soap-holo .m-sec-title span {
+  font-weight: 500 !important;
+  color: #a9bccb !important;
+  letter-spacing: 0.02em;
+  text-transform: none;
+}
+html.soap-holo .m-sec-content {
+  margin: 0 !important;
+  padding: 12px 12px 13px !important;
+  background: #111920 !important;
+  border: 1px solid #263747 !important;
+  border-top: 1px solid #1f2d3a !important;
+  -webkit-border-radius: 0 0 3px 3px !important;
+  border-radius: 0 0 3px 3px !important;
+  color: #b9c6d2 !important;
+  font-family: Roboto, "Segoe UI", "Helvetica Neue", Arial, sans-serif !important;
+  font-size: 13.5px !important;
+  line-height: 1.5 !important;
+  -webkit-box-shadow: 0 3px 10px rgba(0, 0, 0, 0.22) !important;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.22) !important;
+  overflow: hidden;
+  -webkit-animation: sh-fade 0.2s ease-out both;
+  animation: sh-fade 0.2s ease-out both;
+}
+
+/* Новости */
+html.soap-holo #m_top_news_link {
+  color: #f2f7fb !important;
+  font-size: 15px !important;
+  font-weight: 500 !important;
+  line-height: 1.4 !important;
+  letter-spacing: 0.005em;
+}
+html.soap-holo .m-news-item {
+  margin-bottom: 6px !important;
+  font-size: 13px !important;
+  line-height: 1.45 !important;
+}
+html.soap-holo .m-news-item:last-child {
+  margin-bottom: 0 !important;
+}
+html.soap-holo .m-news-item a {
+  color: #8fd4f2 !important;
+  font-weight: 400;
+}
+html.soap-holo .m-news-item a::before {
+  content: "›";
+  display: inline-block;
+  margin-right: 6px;
+  color: #33b5e5;
+  font-weight: 700;
+  font-size: 15px;
+  line-height: 1;
+  -webkit-transform: translateY(1px);
+  transform: translateY(1px);
+}
+html.soap-holo .m-news-cat {
+  margin-top: 10px !important;
+  padding-top: 9px;
+  border-top: 1px solid #1b2833;
+  color: #b9c6d2 !important;
+  font-size: 13px !important;
+  line-height: 1.45 !important;
+}
+html.soap-holo .m-news-cat b {
+  margin-right: 6px !important;
+}
+html.soap-holo .m-news-cat b a {
+  color: #66d3f0 !important;
+  font-size: 10.5px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+html.soap-holo #m_news_hitech {
+  color: #c9d7e3 !important;
+}
+
+/* Погода */
+html.soap-holo .m-weather-box {
+  display: block;
+}
+html.soap-holo .m-weather-val {
+  color: #ffffff !important;
+  font-size: 31px !important;
+  font-weight: 300 !important;
+  line-height: 1.05 !important;
+  letter-spacing: -0.02em;
+}
+html.soap-holo .m-weather-label {
+  margin-top: 4px !important;
+  color: #8fa3b4 !important;
+  font-size: 12px !important;
+}
+html.soap-holo .m-weather-details {
+  color: #c6d2dd !important;
+  font-size: 12.5px !important;
+  line-height: 1.7 !important;
+}
+html.soap-holo .m-weather-details a {
+  color: #66d3f0 !important;
+}
+html.soap-holo #m_w_icon {
+  width: 34px !important;
+  height: auto !important;
+  margin: 0 4px;
+}
+
+/* Курсы валют */
+html.soap-holo .m-currency-date {
+  margin-bottom: 4px !important;
+  color: #8fa3b4 !important;
+  font-size: 11.5px !important;
+}
+html.soap-holo .m-currency-row {
+  display: block;
+  margin: 0 !important;
+  padding: 8px 0 !important;
+  border-bottom: 1px solid #1b2833;
+  color: #ffffff !important;
+  font-size: 16px !important;
+  font-weight: 500 !important;
+}
+html.soap-holo .m-currency-row:last-child {
+  border-bottom: none;
+  padding-bottom: 2px !important;
+}
+html.soap-holo .m-currency-row b {
+  display: inline-block;
+  width: 24px;
+  height: 24px;
+  background: #1a2a38;
+  border: 1px solid #2b4659;
+  -webkit-border-radius: 2px;
+  border-radius: 2px;
+  color: #33b5e5 !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+}
+html.soap-holo .m-currency-delta-pos,
+html.soap-holo .m-currency-delta-neg {
+  margin-left: auto !important;
+  padding: 2px 7px;
+  -webkit-border-radius: 2px;
+  border-radius: 2px;
+  font-size: 11.5px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.01em;
+}
+html.soap-holo .m-currency-delta-pos {
+  color: #99cc00 !important;
+  background: rgba(153, 204, 0, 0.1);
+}
+html.soap-holo .m-currency-delta-neg {
+  color: #ff5252 !important;
+  background: rgba(255, 82, 82, 0.1);
+}
+
+/* Игры OpenVK (таблица с инлайн-стилями) */
+html.soap-holo .m-sec-content table img[width="48"] {
+  width: 56px !important;
+  height: 56px !important;
+  -webkit-border-radius: 8px !important;
+  border-radius: 8px !important;
+  border: 1px solid #2c4052 !important;
+  background: #0b131a !important;
+  -webkit-box-shadow: 0 2px 7px rgba(0, 0, 0, 0.45);
+  box-shadow: 0 2px 7px rgba(0, 0, 0, 0.45);
+}
+html.soap-holo .m-sec-content table td {
+  vertical-align: top;
+}
+html.soap-holo .m-sec-content table div[style*="color:#1b5ea8"],
+html.soap-holo .m-sec-content table div[style*="color: #1b5ea8"] {
+  color: #8fd4f2 !important;
+  font-size: 12px !important;
+  line-height: 1.3 !important;
+  font-family: Roboto, "Segoe UI", "Helvetica Neue", Arial, sans-serif !important;
+  margin-top: 5px !important;
+}
+
+/* Списки «Программы для телефона» и «Все проекты» */
+html.soap-holo .m-phone-apps {
+  display: block;
+}
+html.soap-holo .m-app-row {
+  display: block !important;
+  border-bottom: 1px solid #1b2833;
+}
+html.soap-holo .m-app-row:last-child {
+  border-bottom: none;
+}
+html.soap-holo .m-app-row a,
+html.soap-holo .m-projects-grid a {
+  display: block;
+  width: 100%;
+  padding: 9px 2px !important;
+  color: #cbd9e5 !important;
+  font-family: Roboto, "Segoe UI", "Helvetica Neue", Arial, sans-serif !important;
+  font-size: 13.5px !important;
+  font-weight: 400;
+  line-height: 1.3 !important;
+  text-decoration: none !important;
+}
+html.soap-holo .m-app-row a:active,
+html.soap-holo .m-projects-grid a:active {
+  color: #66d3f0 !important;
+}
+html.soap-holo .m-app-row img,
+html.soap-holo .m-projects-grid img {
+  width: 20px !important;
+  height: 20px !important;
+  margin-right: 10px !important;
+  -webkit-border-radius: 3px;
+  border-radius: 3px;
+}
+html.soap-holo .m-app-row a::after,
+html.soap-holo .m-projects-grid a::after {
+  content: "›";
+  margin-left: auto;
+  padding-left: 8px;
+  color: #4e687c;
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 1;
+}
+html.soap-holo .m-projects-grid {
+  width: 100% !important;
+  border-collapse: collapse !important;
+}
+html.soap-holo .m-projects-grid td {
+  display: table-cell;
+  width: 50% !important;
+  padding: 0 !important;
+  vertical-align: middle !important;
+  border-bottom: 1px solid #1b2833;
+}
+html.soap-holo .m-projects-grid tr:last-child td {
+  border-bottom: none;
+}
+html.soap-holo .m-projects-grid td:first-child {
+  padding-right: 8px !important;
+}
+html.soap-holo .m-projects-grid a {
+  padding: 8px 2px !important;
+  font-size: 12.5px !important;
+}
+
+/* Промо-баннер внизу главной */
+html.soap-holo #mobileBanner {
+  margin: 14px 0 0 !important;
+  padding: 0 !important;
+  border: none !important;
+  text-align: center;
+}
+html.soap-holo #mobileBanner img {
+  -webkit-border-radius: 3px !important;
+  border-radius: 3px !important;
+  border: 1px solid #263747 !important;
+  -webkit-box-shadow: 0 3px 12px rgba(0, 0, 0, 0.4);
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.4);
+}
+
+html.soap-holo .m-footer {
+  margin: 16px 0 0 !important;
+  padding: 14px 4px 6px !important;
+  background: transparent !important;
+  border: none !important;
+  border-top: 1px solid #1b2833 !important;
+  color: #6f8598 !important;
+  font-family: Roboto, "Segoe UI", "Helvetica Neue", Arial, sans-serif !important;
+  font-size: 11.5px !important;
+  line-height: 1.8 !important;
+  text-align: center !important;
+}
+html.soap-holo .m-footer b {
+  color: #b9c6d2 !important;
+}
+html.soap-holo .m-footer a {
+  color: #6fb9dd !important;
+  text-decoration: none !important;
+}
+html.soap-holo .m-footer-badges img {
+  -webkit-border-radius: 2px;
+  border-radius: 2px;
+}
+
+/* ==========================================================================
+   2. ПОИСК (search.html)
+   ========================================================================== */
+
+html.soap-holo[data-sh-page="search"] #menuWrap {
+  width: 100% !important;
+  max-width: 760px !important;
+  margin: 0 auto !important;
+  padding: 10px 10px 0 !important;
+  background: transparent !important;
+  font-family: Roboto, "Segoe UI", "Helvetica Neue", Arial, sans-serif !important;
+}
+html.soap-holo[data-sh-page="search"] #tableitself,
+html.soap-holo[data-sh-page="search"] #tableitself > tbody,
+html.soap-holo[data-sh-page="search"] #tableitself > tbody > tr,
+html.soap-holo[data-sh-page="search"] #tableitself > tbody > tr > td,
+html.soap-holo[data-sh-page="search"] #menuSelf {
+  display: block !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+/* Вкладки поиска: горизонтальная Holo-лента */
+html.soap-holo #parentZaklId {
+  display: block;
+  width: 100% !important;
+  margin: 0 0 10px 0 !important;
+  padding: 0 !important;
+  overflow-x: auto !important;
+  overflow-y: hidden !important;
+  white-space: nowrap !important;
+  -webkit-overflow-scrolling: touch;
+  background: #101821 !important;
+  border: 1px solid #263747 !important;
+  border-bottom: 2px solid #33b5e5 !important;
+  -webkit-border-radius: 3px 3px 0 0 !important;
+  border-radius: 3px 3px 0 0 !important;
+}
+html.soap-holo #parentZaklId::-webkit-scrollbar {
+  display: none;
+}
+html.soap-holo #allMarkTable {
+  display: table !important;
+  width: auto !important;
+  margin: 0 !important;
+  border-collapse: collapse !important;
+  white-space: nowrap !important;
+}
+html.soap-holo #allMarkTable td.current,
+html.soap-holo #allMarkTable td.common {
+  display: table-cell !important;
+  float: none !important;
+  height: 42px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  vertical-align: middle !important;
+  background: transparent !important;
+  background-image: none !important;
+  border: none !important;
+  -webkit-box-shadow: none !important;
+  box-shadow: none !important;
+  white-space: nowrap !important;
+  text-align: center;
+}
+html.soap-holo #allMarkTable td.current {
+  background: -webkit-gradient(linear, left top, left bottom, from(#4fc3f7), to(#29a9da)) !important;
+  background: linear-gradient(180deg, #4fc3f7 0%, #29a9da 100%) !important;
+  -webkit-box-shadow: inset 0 -3px 0 #0b6f96 !important;
+  box-shadow: inset 0 -3px 0 #0b6f96 !important;
+}
+html.soap-holo #allMarkTable td.current .tlc,
+html.soap-holo #allMarkTable td.current .ahold,
+html.soap-holo #allMarkTable td.common .tlc,
+html.soap-holo #allMarkTable td.common .ahold,
+html.soap-holo #allMarkTable td div {
+  display: block !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  background: transparent !important;
+  background-image: none !important;
+}
+html.soap-holo #allMarkTable td a {
+  display: block !important;
+  padding: 0 13px !important;
+  color: #a7bac9 !important;
+  font-family: Roboto, "Segoe UI", "Helvetica Neue", Arial, sans-serif !important;
+  font-size: 11.5px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.055em;
+  line-height: 42px !important;
+  text-transform: uppercase;
+  text-decoration: none !important;
+  white-space: nowrap !important;
+}
+html.soap-holo #allMarkTable td.current a {
+  color: #04161f !important;
+}
+
+/* Форма поиска */
+html.soap-holo .brand_back {
+  width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  background: transparent !important;
+  background-image: none !important;
+}
+html.soap-holo .brand_back #wrc1,
+html.soap-holo .brand_back .c2,
+html.soap-holo .brand_back .c3,
+html.soap-holo .brand_back .c4,
+html.soap-holo .brand_back #wrc1 > div,
+html.soap-holo .brand_back #wrc1 > div > div[style] {
+  display: block !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  background: transparent !important;
+  background-image: none !important;
+}
+html.soap-holo .brand_back .slogo {
+  display: none !important;
+}
+html.soap-holo .brand_back table {
+  display: table !important;
+  width: 100% !important;
+  table-layout: auto !important;
+  border-collapse: separate !important;
+  border-spacing: 0 !important;
+  margin: 0 !important;
+}
+html.soap-holo .brand_back tbody {
+  display: table-row-group !important;
+}
+html.soap-holo .brand_back tr {
+  display: table-row !important;
+}
+html.soap-holo .brand_back td.ct,
+html.soap-holo .brand_back td.cb,
+html.soap-holo .brand_back td[rowspan="2"][nowrap] {
+  display: none !important;
+}
+html.soap-holo .brand_back td.inhold {
+  display: table-cell !important;
+  width: auto !important;
+  height: 48px !important;
+  padding: 0 12px !important;
+  vertical-align: middle !important;
+  background: #0b131a !important;
+  border: 1px solid #2b4052 !important;
+  border-right: none !important;
+  border-bottom: 2px solid #33b5e5 !important;
+  -webkit-border-radius: 2px 0 0 0 !important;
+  border-radius: 2px 0 0 0 !important;
+  -webkit-box-sizing: border-box !important;
+  box-sizing: border-box !important;
+}
+html.soap-holo .brand_back td.inhold:focus-within {
+  border-bottom-color: #66d3f0 !important;
+  -webkit-box-shadow: 0 0 0 1px rgba(51, 181, 229, 0.22) !important;
+  box-shadow: 0 0 0 1px rgba(51, 181, 229, 0.22) !important;
+}
+html.soap-holo #menuWrap .brand_back .q,
+html.soap-holo #menuWrap .brand_back input.q {
+  display: block !important;
+  width: 100% !important;
+  height: 44px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  background: transparent !important;
+  border: none !important;
+  -webkit-border-radius: 0 !important;
+  border-radius: 0 !important;
+  -webkit-box-shadow: none !important;
+  box-shadow: none !important;
+  color: #ffffff !important;
+  font-family: Roboto, "Segoe UI", "Helvetica Neue", Arial, sans-serif !important;
+  font-size: 16px !important;
+  line-height: 44px !important;
+  outline: none !important;
+  caret-color: #33b5e5;
+}
+html.soap-holo .brand_back td.btnplace {
+  display: table-cell !important;
+  width: 96px !important;
+  padding: 0 0 0 8px !important;
+  vertical-align: middle !important;
+  background: transparent !important;
+}
+html.soap-holo #menuWrap .brand_back .btn {
+  display: block !important;
+  width: 100% !important;
+  height: 48px !important;
+  min-height: 48px;
+  margin: 0 !important;
+  padding: 0 !important;
+  background: -webkit-gradient(linear, left top, left bottom, from(#4fc3f7), to(#29a9da)) !important;
+  background: linear-gradient(180deg, #4fc3f7 0%, #29a9da 100%) !important;
+  background-image: -webkit-gradient(linear, left top, left bottom, from(#4fc3f7), to(#29a9da)) !important;
+  background-image: linear-gradient(180deg, #4fc3f7 0%, #29a9da 100%) !important;
+  border: 1px solid #1b8fbd !important;
+  -webkit-border-radius: 2px !important;
+  border-radius: 2px !important;
+  -webkit-box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), 0 1px 4px rgba(0, 0, 0, 0.4) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), 0 1px 4px rgba(0, 0, 0, 0.4) !important;
+  color: #04161f !important;
+  font-family: Roboto, "Segoe UI", "Helvetica Neue", Arial, sans-serif !important;
+  font-size: 12.5px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.06em;
+  line-height: 46px !important;
+  text-align: center !important;
+  text-transform: uppercase;
+  text-shadow: none !important;
+  cursor: pointer;
+}
+html.soap-holo #menuWrap .brand_back .btn:active {
+  background: -webkit-gradient(linear, left top, left bottom, from(#0099cc), to(#0088b8)) !important;
+  background: linear-gradient(180deg, #0099cc 0%, #0088b8 100%) !important;
+  color: #ffffff !important;
+}
+html.soap-holo #menuWrap .pl5 {
+  padding: 9px 2px 0 !important;
+  background: transparent !important;
+}
+html.soap-holo #menuWrap .pl5 table {
+  width: 100% !important;
+}
+html.soap-holo #menuWrap .pl5 td[style*="color:#555"] {
+  color: #8fa3b4 !important;
+  font-family: Roboto, "Segoe UI", "Helvetica Neue", Arial, sans-serif !important;
+  font-size: 12px !important;
+  padding-top: 2px !important;
+}
+html.soap-holo #menuWrap .pl5 td[style*="color:#555"] span[style*="color:#444"] {
+  color: #dbe7f0 !important;
+  font-weight: 500 !important;
+}
+html.soap-holo #sres {
+  color: #8fa3b4 !important;
+  font-family: Roboto, "Segoe UI", "Helvetica Neue", Arial, sans-serif !important;
+  font-size: 12px !important;
+}
+html.soap-holo #sres b {
+  color: #33b5e5 !important;
+  font-weight: 700 !important;
+}
+html.soap-holo #menuWrap .dista {
+  display: none !important;
+}
+html.soap-holo[data-sh-page="search"] noscript {
+  display: none;
+}
+
+/* Результаты */
+html.soap-holo #wrapper {
+  display: block !important;
+  width: 100% !important;
+  max-width: 760px !important;
+  margin: 0 auto !important;
+  padding: 6px 10px 14px !important;
+  background: transparent !important;
+  -webkit-box-sizing: border-box !important;
+  box-sizing: border-box !important;
+}
+html.soap-holo #wrapper .colls {
+  width: 100% !important;
+}
+html.soap-holo #collMain,
+html.soap-holo #collMain.collRightYes {
+  display: block !important;
+  float: none !important;
+  width: 100% !important;
+}
+html.soap-holo .collRightYes .inner {
+  margin-right: 0 !important;
+  padding-right: 0 !important;
+}
+html.soap-holo #collRight {
+  display: none !important;
+}
+html.soap-holo #loading {
+  margin: 10px 0 12px !important;
+  padding: 10px 12px !important;
+  background: #111920 !important;
+  border: 1px solid #263747 !important;
+  -webkit-border-radius: 3px;
+  border-radius: 3px;
+  color: #8fa3b4 !important;
+  font-family: Roboto, "Segoe UI", "Helvetica Neue", Arial, sans-serif !important;
+  font-size: 13px !important;
+}
+html.soap-holo #loading::before {
+  content: "";
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  margin-right: 9px;
+  vertical-align: -3px;
+  border: 2px solid #27465b;
+  border-top-color: #33b5e5;
+  -webkit-border-radius: 50%;
+  border-radius: 50%;
+  -webkit-animation: sh-spin 0.8s linear infinite;
+  animation: sh-spin 0.8s linear infinite;
+}
+html.soap-holo #errbox {
+  margin: 10px 0 !important;
+  padding: 12px 14px !important;
+  background: #1c1610 !important;
+  border: 1px solid #553a18 !important;
+  border-left: 3px solid #ffbb33 !important;
+  -webkit-border-radius: 2px !important;
+  border-radius: 2px !important;
+  color: #efdcc4 !important;
+  font-family: Roboto, "Segoe UI", "Helvetica Neue", Arial, sans-serif !important;
+  font-size: 13px !important;
+  line-height: 1.55 !important;
+}
+html.soap-holo #errbox a {
+  color: #66d3f0 !important;
+  font-weight: 700 !important;
+}
+
+html.soap-holo .search_list {
+  display: block;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+html.soap-holo .search_list .res {
+  position: relative;
+  margin: 0 0 10px !important;
+  padding: 12px 12px 11px !important;
+  background: #111920 !important;
+  border: 1px solid #263747 !important;
+  border-left: 2px solid #2b4052 !important;
+  -webkit-border-radius: 3px !important;
+  border-radius: 3px !important;
+  -webkit-box-shadow: 0 2px 8px rgba(0, 0, 0, 0.22);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.22);
+  -webkit-animation: sh-fade 0.2s ease-out both;
+  animation: sh-fade 0.2s ease-out both;
+}
+html.soap-holo .search_list .res:active {
+  background: #14202a !important;
+  border-left-color: #33b5e5 !important;
+}
+html.soap-holo .search_list .res-favicon {
+  position: static !important;
+  float: right;
+  margin: 3px 0 4px 9px;
+}
+html.soap-holo .search_list .res-favicon img {
+  width: 16px !important;
+  height: 16px !important;
+  -webkit-border-radius: 2px;
+  border-radius: 2px;
+  opacity: 0.95;
+}
+html.soap-holo .search_list .res-head {
+  margin: 0 0 6px !important;
+  font-family: Roboto, "Segoe UI", "Helvetica Neue", Arial, sans-serif !important;
+  font-size: 16px !important;
+  font-weight: 500 !important;
+  line-height: 1.35 !important;
+}
+html.soap-holo .search_list .res-head a,
+html.soap-holo .search_list .res-head a:visited {
+  color: #7fd0f0 !important;
+  text-decoration: none !important;
+}
+html.soap-holo .search_list .res-head a:active {
+  color: #ffffff !important;
+}
+html.soap-holo .search_list .res-desc {
+  margin: 0 0 7px !important;
+  color: #b9c6d2 !important;
+  font-family: Roboto, "Segoe UI", "Helvetica Neue", Arial, sans-serif !important;
+  font-size: 13px !important;
+  line-height: 1.5 !important;
+  word-wrap: break-word;
+}
+html.soap-holo .search_list .res-desc b {
+  color: #ffffff !important;
+  font-weight: 700 !important;
+}
+html.soap-holo .search_list .res-url {
+  margin: 0 !important;
+  font-family: Roboto, "Segoe UI", "Helvetica Neue", Arial, sans-serif !important;
+  font-size: 11.5px !important;
+  line-height: 1.3 !important;
+}
+html.soap-holo .search_list .res-url a {
+  color: #99cc00 !important;
+  text-decoration: none !important;
+  font-weight: 500;
+}
+
+html.soap-holo #pager {
+  display: block;
+  margin: 16px 0 6px !important;
+  padding: 0 !important;
+  font-family: Roboto, "Segoe UI", "Helvetica Neue", Arial, sans-serif !important;
+  font-size: 13px !important;
+}
+html.soap-holo #pager a,
+html.soap-holo #pager b {
+  display: inline-block;
+  min-width: 38px;
+  height: 38px;
+  margin: 0 !important;
+  padding: 0 11px !important;
+  background: #121a22 !important;
+  border: 1px solid #2a3c4c !important;
+  -webkit-border-radius: 2px !important;
+  border-radius: 2px !important;
+  color: #8fd4f2 !important;
+  font-family: Roboto, "Segoe UI", "Helvetica Neue", Arial, sans-serif !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  text-decoration: none !important;
+  -webkit-box-sizing: border-box;
+  box-sizing: border-box;
+}
+html.soap-holo #pager b {
+  background: -webkit-gradient(linear, left top, left bottom, from(#4fc3f7), to(#29a9da)) !important;
+  background: linear-gradient(180deg, #4fc3f7 0%, #29a9da 100%) !important;
+  border-color: #1b8fbd !important;
+  color: #04161f !important;
+  font-weight: 700 !important;
+}
+html.soap-holo #pager a:active {
+  background: #1b2b39 !important;
+}
+
+/* ==========================================================================
+   3. ЧАТ (chat.html)
+   ========================================================================== */
+
+html.soap-holo[data-sh-page="chat"] #wrap {
+  display: block;
+  width: 100% !important;
+  max-width: 760px !important;
+  margin: 0 auto !important;
+  padding: 10px 10px 12px !important;
+  -webkit-box-sizing: border-box !important;
+  box-sizing: border-box !important;
+}
+html.soap-holo[data-sh-page="chat"] #layout {
+  display: block;
+  width: 100% !important;
+  table-layout: auto !important;
+}
+html.soap-holo[data-sh-page="chat"] #main {
+  display: block !important;
+  width: 100% !important;
+  padding: 0 !important;
+  vertical-align: top !important;
+}
+html.soap-holo[data-sh-page="chat"] #side {
+  display: block;
+  width: 100% !important;
+  margin-top: 10px;
+  padding: 0 !important;
+  vertical-align: top !important;
+}
+
+html.soap-holo .box {
+  margin: 0 0 10px !important;
+  background: #111920 !important;
+  border: 1px solid #263747 !important;
+  -webkit-border-radius: 3px !important;
+  border-radius: 3px !important;
+  -webkit-box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35) !important;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35) !important;
+  overflow: hidden;
+}
+html.soap-holo .box h3 {
+  margin: 0 !important;
+  padding: 9px 12px 9px 10px !important;
+  background: -webkit-gradient(linear, left top, left bottom, from(#1d2a37), to(#16202b)) !important;
+  background: linear-gradient(180deg, #1d2a37 0%, #16202b 100%) !important;
+  border: none !important;
+  border-bottom: 1px solid #2a3c4d !important;
+  border-left: 3px solid #33b5e5 !important;
+  color: #66d3f0 !important;
+  font-family: Roboto, "Segoe UI", "Helvetica Neue", Arial, sans-serif !important;
+  font-size: 11.5px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.075em;
+  line-height: 1.4 !important;
+  text-transform: uppercase;
+}
+html.soap-holo .box .in {
+  padding: 11px 12px !important;
+  background: transparent !important;
+  color: #b9c6d2 !important;
+  font-family: Roboto, "Segoe UI", "Helvetica Neue", Arial, sans-serif !important;
+  font-size: 13px !important;
+  line-height: 1.5 !important;
+}
+html.soap-holo #nickInput {
+  width: 74% !important;
+  height: 38px !important;
+  margin-right: 6px;
+  vertical-align: middle;
+}
+html.soap-holo #nickInput + .btn,
+html.soap-holo .box .in > .btn {
+  height: 38px;
+  min-height: 38px;
+  vertical-align: middle;
+}
+html.soap-holo .hint {
+  padding: 6px 0 0 !important;
+  color: #8297a9 !important;
+  font-family: Roboto, "Segoe UI", "Helvetica Neue", Arial, sans-serif !important;
+  font-size: 11.5px !important;
+  line-height: 1.5 !important;
+}
+html.soap-holo .accMail {
+  margin-bottom: 3px !important;
+  color: #66d3f0 !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+}
+html.soap-holo .accNick {
+  margin-bottom: 4px !important;
+  color: #99cc00 !important;
+  font-size: 14px !important;
+  font-weight: 700 !important;
+}
+html.soap-holo .accBtns {
+  margin-top: 8px !important;
+}
+html.soap-holo .accBtns .btn {
+  margin: 0 6px 6px 0 !important;
+}
+
+html.soap-holo .roomList,
+html.soap-holo .userList {
+  margin: 0 !important;
+  padding: 4px 0 !important;
+  list-style: none !important;
+  background: transparent !important;
+}
+html.soap-holo .roomList {
+  display: block;
+  padding: 10px 12px !important;
+}
+html.soap-holo .roomList li {
+  margin: 0 !important;
+  border: none !important;
+}
+html.soap-holo .roomList a {
+  display: block !important;
+  margin: 0 !important;
+  padding: 8px 12px !important;
+  background: #0e161d !important;
+  border: 1px solid #2a3c4c !important;
+  -webkit-border-radius: 2px !important;
+  border-radius: 2px !important;
+  color: #9fc7dd !important;
+  font-family: Roboto, "Segoe UI", "Helvetica Neue", Arial, sans-serif !important;
+  font-size: 12px !important;
+  font-weight: 500 !important;
+  line-height: 1.2 !important;
+  text-decoration: none !important;
+}
+html.soap-holo .roomList a:hover {
+  background: #17232e !important;
+}
+html.soap-holo .roomList a.active {
+  background: -webkit-gradient(linear, left top, left bottom, from(#4fc3f7), to(#29a9da)) !important;
+  background: linear-gradient(180deg, #4fc3f7 0%, #29a9da 100%) !important;
+  border-color: #1b8fbd !important;
+  color: #04161f !important;
+  font-weight: 700 !important;
+  -webkit-box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28) !important;
+}
+html.soap-holo .userList {
+  max-height: 180px !important;
+  overflow-y: auto !important;
+}
+html.soap-holo .userList li {
+  padding: 6px 13px !important;
+  color: #c3d0dc !important;
+  font-family: Roboto, "Segoe UI", "Helvetica Neue", Arial, sans-serif !important;
+  font-size: 12.5px !important;
+  line-height: 1.4 !important;
+  cursor: pointer;
+}
+html.soap-holo .userList li:hover {
+  background: #19242f !important;
+  text-decoration: none !important;
+}
+html.soap-holo .userList li .dot {
+  width: 8px !important;
+  height: 8px !important;
+  margin-right: 7px !important;
+  background: #99cc00 !important;
+  border: 1px solid #6f9a00 !important;
+  -webkit-border-radius: 50%;
+  border-radius: 50%;
+  -webkit-box-shadow: 0 0 6px rgba(153, 204, 0, 0.55);
+  box-shadow: 0 0 6px rgba(153, 204, 0, 0.55);
+}
+html.soap-holo .userList li .un {
+}
+
+/* Окно чата */
+html.soap-holo .chatWin {
+  background: #0e151c !important;
+  border: 1px solid #2a3c4d !important;
+  -webkit-border-radius: 3px !important;
+  border-radius: 3px !important;
+  -webkit-box-shadow: 0 4px 16px rgba(0, 0, 0, 0.38) !important;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.38) !important;
+  overflow: hidden;
+}
+html.soap-holo .chatTitle {
+  margin: 0 !important;
+  padding: 11px 12px 11px 10px !important;
+  background: -webkit-gradient(linear, left top, left bottom, from(#1d2a37), to(#16202b)) !important;
+  background: linear-gradient(180deg, #1d2a37 0%, #16202b 100%) !important;
+  border: none !important;
+  border-bottom: 1px solid #2a3c4d !important;
+  border-left: 3px solid #33b5e5 !important;
+  color: #ffffff !important;
+  font-family: Roboto, "Segoe UI", "Helvetica Neue", Arial, sans-serif !important;
+  font-size: 12.5px !important;
+  font-weight: 700 !important;
+  line-height: 1.35 !important;
+  letter-spacing: 0.04em;
+  overflow: hidden;
+}
+html.soap-holo .chatTitle span.right {
+  float: right;
+  color: #9fc7dd !important;
+  font-size: 11px !important;
+  font-weight: 500 !important;
+  letter-spacing: 0;
+  text-transform: none;
+  opacity: 1 !important;
+}
+html.soap-holo #log {
+  height: 320px !important;
+  min-height: 300px !important;
+  max-height: 480px;
+  padding: 8px 12px !important;
+  background: #0b1218 !important;
+  color: #d5e0e9 !important;
+  font-family: Roboto, "Segoe UI", "Helvetica Neue", Arial, sans-serif !important;
+  font-size: 13px !important;
+  line-height: 1.55 !important;
+  overflow-y: auto !important;
+  -webkit-overflow-scrolling: touch;
+}
+html.soap-holo #log .msg {
+  padding: 4px 0 !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.035);
+  color: #d5e0e9 !important;
+  line-height: 1.55 !important;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+}
+html.soap-holo #log .msg:last-child {
+  border-bottom: none;
+}
+html.soap-holo #log .tm {
+  color: #5f7486 !important;
+  font-size: 10.5px !important;
+  letter-spacing: 0.01em;
+}
+html.soap-holo #log .nk {
+  font-weight: 700 !important;
+  cursor: pointer;
+}
+html.soap-holo #log .tx {
+  color: #d7e2ea !important;
+}
+html.soap-holo #log .tx a {
+  color: #66d3f0 !important;
+  text-decoration: underline !important;
+}
+html.soap-holo #log .delMsg {
+  margin-left: 5px !important;
+  padding: 0 4px !important;
+  color: #ff5252 !important;
+  font-size: 14px !important;
+  font-weight: 700 !important;
+  text-decoration: none !important;
+}
+html.soap-holo #log .sys {
+  margin: 4px 0;
+  padding: 6px 9px !important;
+  background: rgba(51, 181, 229, 0.07);
+  border-left: 2px solid rgba(51, 181, 229, 0.55);
+  -webkit-border-radius: 0 2px 2px 0;
+  border-radius: 0 2px 2px 0;
+  color: #8fa3b4 !important;
+  font-size: 12px !important;
+  line-height: 1.5 !important;
+}
+html.soap-holo #log .em {
+  max-height: 20px !important;
+  max-width: 32px !important;
+  margin: 0 1px;
+  vertical-align: -4px;
+  border: none !important;
+}
+
+html.soap-holo .smiles {
+  padding: 8px 10px !important;
+  background: #101821 !important;
+  border-top: 1px solid #22303d !important;
+  border-bottom: 1px solid #1a2631 !important;
+  color: #8fa3b4 !important;
+  font-family: Roboto, "Segoe UI", "Helvetica Neue", Arial, sans-serif !important;
+  font-size: 11.5px !important;
+}
+html.soap-holo .smilesLabel {
+  color: #8fa3b4 !important;
+  margin-right: 8px !important;
+}
+html.soap-holo .smilesTabs a {
+  display: inline-block;
+  margin-right: 11px !important;
+  padding-bottom: 2px;
+  color: #7fc9ea !important;
+  font-size: 11.5px !important;
+  text-decoration: none !important;
+}
+html.soap-holo .smilesTabs a.on {
+  color: #ffffff !important;
+  font-weight: 700 !important;
+  border-bottom: 2px solid #33b5e5;
+}
+html.soap-holo .smilesGrid {
+  max-height: 86px !important;
+  margin-top: 6px !important;
+  padding-right: 2px !important;
+  line-height: 1 !important;
+}
+html.soap-holo .smilesGrid img {
+  height: 22px !important;
+  width: auto !important;
+  margin: 2px 4px 2px 0 !important;
+  padding: 3px !important;
+  background: #17222c !important;
+  border: 1px solid #243442 !important;
+  -webkit-border-radius: 3px !important;
+  border-radius: 3px !important;
+}
+html.soap-holo .smilesGrid img:hover {
+  border-color: #33b5e5 !important;
+  background: #1c2b38 !important;
+}
+html.soap-holo .compose {
+  padding: 9px 10px 10px !important;
+  background: #111a22 !important;
+  border-top: 1px solid #22303d !important;
+}
+html.soap-holo .compose table,
+html.soap-holo .compose tbody,
+html.soap-holo .compose tr {
+  display: table !important;
+  width: 100% !important;
+  border-collapse: collapse !important;
+}
+html.soap-holo .compose tbody {
+  display: table-row-group !important;
+}
+html.soap-holo .compose tr {
+  display: table-row !important;
+}
+html.soap-holo .compose td {
+  display: table-cell !important;
+  width: auto !important;
+  padding: 0 !important;
+  vertical-align: middle !important;
+}
+html.soap-holo .compose td.sendCell {
+  display: table-cell !important;
+  width: 96px !important;
+  padding-left: 6px !important;
+  white-space: nowrap !important;
+}
+html.soap-holo #chatText {
+  display: block;
+  width: 100% !important;
+  height: 40px !important;
+  margin: 0 !important;
+  padding: 0 10px !important;
+  background: #0b131a !important;
+  border: 1px solid #2b4052 !important;
+  border-bottom: 2px solid #33b5e5 !important;
+  -webkit-border-radius: 2px !important;
+  border-radius: 2px !important;
+  color: #ffffff !important;
+  font-family: Roboto, "Segoe UI", "Helvetica Neue", Arial, sans-serif !important;
+  font-size: 14px !important;
+  line-height: 38px !important;
+  outline: none !important;
+  -webkit-box-shadow: none !important;
+  box-shadow: none !important;
+}
+html.soap-holo #chatText:focus {
+  border-bottom-color: #66d3f0 !important;
+}
+html.soap-holo #sendBtn {
+  display: block !important;
+  width: 100% !important;
+  height: 40px !important;
+  min-height: 40px;
+  margin: 0 !important;
+  padding: 0 10px !important;
+  line-height: 38px !important;
+  font-size: 11.5px !important;
+}
+html.soap-holo #status {
+  min-height: 16px !important;
+  padding: 6px 4px 0 !important;
+  color: #ff7b7b !important;
+  font-family: Roboto, "Segoe UI", "Helvetica Neue", Arial, sans-serif !important;
+  font-size: 11.5px !important;
+  line-height: 1.4 !important;
+}
+
+/* Модальные окна входа/регистрации внутри чата */
+html.soap-holo .mTabs {
+  border-bottom: 1px solid #263747 !important;
+  margin-bottom: 10px !important;
+}
+html.soap-holo .mTabs a {
+  display: inline-block;
+  margin-bottom: -1px !important;
+  padding: 7px 13px !important;
+  background: transparent !important;
+  border: 1px solid transparent !important;
+  border-bottom: none !important;
+  color: #8fbdd6 !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  text-decoration: none !important;
+}
+html.soap-holo .mTabs a.active {
+  background: #0b131a !important;
+  border-color: #263747 !important;
+  border-bottom: 1px solid #0b131a !important;
+  color: #66d3f0 !important;
+}
+html.soap-holo .mForm label {
+  display: block;
+  margin: 9px 0 4px !important;
+  color: #8fa3b4 !important;
+  font-size: 11.5px !important;
+}
+html.soap-holo .mForm input[type="text"],
+html.soap-holo .mForm input[type="password"] {
+  width: 100% !important;
+  padding: 9px 10px !important;
+  font-size: 14px !important;
+}
+html.soap-holo .mForm .row {
+  margin-top: 12px !important;
+}
+html.soap-holo .mErr {
+  color: #ff7b7b !important;
+  font-size: 12px !important;
+  line-height: 1.45 !important;
+}
+html.soap-holo .mOk {
+  color: #99cc00 !important;
+  font-size: 12px !important;
+  line-height: 1.5 !important;
+}
+html.soap-holo .mNote {
+  margin-top: 8px !important;
+  padding: 8px 10px !important;
+  background: #0d151c !important;
+  border: 1px solid #22303d !important;
+  -webkit-border-radius: 2px;
+  border-radius: 2px;
+  color: #8fa3b4 !important;
+  font-size: 11.5px !important;
+  line-height: 1.5 !important;
+}
+
+/* ==========================================================================
+   4. СОФТ (soft.html)
+   ========================================================================== */
+
+html.soap-holo[data-sh-page="soft"] .pg-crumbs-right {
+  float: none !important;
+  display: block !important;
+  margin: 0 0 6px 0 !important;
+  width: 100%;
+}
+html.soap-holo[data-sh-page="soft"] .pg-crumbs-inner {
+  max-width: 740px !important;
+  display: block !important;
+}
+html.soap-holo #hdrSearch {
+  display: block;
+  width: 100%;
+  white-space: normal !important;
+}
+html.soap-holo .pg-crumbs-right #hdrSearch input[type="text"],
+html.soap-holo #hdrSearch input[type="text"] {
+  width: auto !important;
+  min-width: 0;
+  height: 40px !important;
+  padding: 0 11px !important;
+  font-size: 14px !important;
+  line-height: 38px !important;
+}
+html.soap-holo .pg-crumbs-right #hdrSearch button,
+html.soap-holo #hdrSearch button {
+  height: 40px !important;
+  min-height: 40px;
+  padding: 0 16px !important;
+  background: -webkit-gradient(linear, left top, left bottom, from(#4fc3f7), to(#29a9da)) !important;
+  background: linear-gradient(180deg, #4fc3f7 0%, #29a9da 100%) !important;
+  border: 1px solid #1b8fbd !important;
+  -webkit-border-radius: 2px !important;
+  border-radius: 2px !important;
+  color: #04161f !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.05em;
+  line-height: 38px !important;
+  text-transform: uppercase;
+}
+
+html.soap-holo #softTabs {
+  display: block;
+  width: 100% !important;
+  max-width: 760px !important;
+  margin: 0 auto !important;
+  padding: 10px 10px 0 !important;
+  background: transparent !important;
+  border-bottom: 2px solid #33b5e5 !important;
+  overflow-x: auto !important;
+  white-space: nowrap !important;
+  -webkit-box-sizing: border-box !important;
+  box-sizing: border-box !important;
+}
+html.soap-holo #softTabs::-webkit-scrollbar {
+  display: none;
+}
+html.soap-holo #softTabs a {
+  display: inline-block !important;
+  margin: 0 3px 0 0 !important;
+  padding: 10px 12px !important;
+  background: #101821 !important;
+  border: 1px solid #253646 !important;
+  border-bottom: none !important;
+  -webkit-border-radius: 2px 2px 0 0 !important;
+  border-radius: 2px 2px 0 0 !important;
+  color: #9fb3c4 !important;
+  font-family: Roboto, "Segoe UI", "Helvetica Neue", Arial, sans-serif !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.045em;
+  line-height: 1.25 !important;
+  text-decoration: none !important;
+  text-transform: uppercase;
+}
+html.soap-holo #softTabs a.active {
+  background: -webkit-gradient(linear, left top, left bottom, from(#4fc3f7), to(#29a9da)) !important;
+  background: linear-gradient(180deg, #4fc3f7 0%, #29a9da 100%) !important;
+  border-color: #1b8fbd !important;
+  color: #04161f !important;
+  -webkit-box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+html.soap-holo[data-sh-page="soft"] #layout {
+  display: block;
+  width: 100% !important;
+  max-width: 760px !important;
+  margin: 0 auto !important;
+  padding: 10px 10px 12px !important;
+  -webkit-box-sizing: border-box !important;
+  box-sizing: border-box !important;
+  table-layout: auto !important;
+}
+html.soap-holo[data-sh-page="soft"] #main {
+  display: block !important;
+  width: 100% !important;
+  padding: 0 !important;
+  vertical-align: top !important;
+}
+html.soap-holo[data-sh-page="soft"] #side {
+  display: block;
+  width: 100% !important;
+  margin-top: 4px;
+  padding: 0 !important;
+  vertical-align: top !important;
+}
+html.soap-holo[data-sh-page="soft"] #side .box {
+  margin-bottom: 10px !important;
+}
+html.soap-holo[data-sh-page="soft"] .box {
+  background: #111920 !important;
+  border: 1px solid #263747 !important;
+  -webkit-border-radius: 3px !important;
+  border-radius: 3px !important;
+  -webkit-box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35) !important;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35) !important;
+  overflow: hidden;
+  margin-bottom: 10px !important;
+}
+html.soap-holo[data-sh-page="soft"] .box h3 {
+  margin: 0 !important;
+  padding: 9px 12px 9px 10px !important;
+  background: -webkit-gradient(linear, left top, left bottom, from(#1d2a37), to(#16202b)) !important;
+  background: linear-gradient(180deg, #1d2a37 0%, #16202b 100%) !important;
+  border: none !important;
+  border-bottom: 1px solid #2a3c4d !important;
+  border-left: 3px solid #33b5e5 !important;
+  color: #66d3f0 !important;
+  font-family: Roboto, "Segoe UI", "Helvetica Neue", Arial, sans-serif !important;
+  font-size: 11.5px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.075em;
+  text-transform: uppercase;
+}
+html.soap-holo[data-sh-page="soft"] .box ul {
+  margin: 0 !important;
+  padding: 4px 0 !important;
+  list-style: none !important;
+}
+html.soap-holo[data-sh-page="soft"] .box li {
+  margin: 0 !important;
+  padding: 0 !important;
+}
+html.soap-holo[data-sh-page="soft"] .box li a {
+  display: block;
+  padding: 10px 13px !important;
+  background: transparent !important;
+  border-bottom: 1px solid #1b2833 !important;
+  color: #b9cbda !important;
+  font-family: Roboto, "Segoe UI", "Helvetica Neue", Arial, sans-serif !important;
+  font-size: 13px !important;
+  font-weight: 400;
+  line-height: 1.35 !important;
+  text-decoration: none !important;
+}
+html.soap-holo[data-sh-page="soft"] .box li:last-child a {
+  border-bottom: none !important;
+}
+html.soap-holo[data-sh-page="soft"] .box li a:hover {
+  background: #17222d !important;
+}
+html.soap-holo[data-sh-page="soft"] .box li a.cur {
+  background: -webkit-gradient(linear, left top, right top, from(rgba(51, 181, 229, 0.22)), to(rgba(51, 181, 229, 0.03))) !important;
+  background: linear-gradient(90deg, rgba(51, 181, 229, 0.22), rgba(51, 181, 229, 0.03)) !important;
+  -webkit-box-shadow: inset 3px 0 0 #33b5e5;
+  box-shadow: inset 3px 0 0 #33b5e5;
+  color: #ffffff !important;
+  font-weight: 700 !important;
+}
+html.soap-holo[data-sh-page="soft"] .box li a span {
+  margin-left: 8px;
+  color: #6f8598 !important;
+  font-size: 11px !important;
+  font-weight: 500;
+  white-space: nowrap;
+}
+html.soap-holo[data-sh-page="soft"] .box li a.cur span {
+  color: #a9d8ee !important;
+}
+
+html.soap-holo #crumbs {
+  padding: 2px 2px 8px !important;
+  color: #8fa3b4 !important;
+  font-family: Roboto, "Segoe UI", "Helvetica Neue", Arial, sans-serif !important;
+  font-size: 12px !important;
+  line-height: 1.45 !important;
+}
+html.soap-holo #crumbs a {
+  color: #6fb9dd !important;
+}
+html.soap-holo #softStatus {
+  padding: 2px 2px 10px !important;
+  color: #8fa3b4 !important;
+  font-family: Roboto, "Segoe UI", "Helvetica Neue", Arial, sans-serif !important;
+  font-size: 12.5px !important;
+  line-height: 1.45 !important;
+}
+html.soap-holo #softResults {
+  display: block;
+  margin: 0 -5px !important;
+}
+html.soap-holo .appCard {
+  float: none !important;
+  width: 100% !important;
+  padding: 0 5px 10px !important;
+  -webkit-box-sizing: border-box !important;
+  box-sizing: border-box !important;
+}
+@media (min-width: 620px) {
+  html.soap-holo .appCard {
+    width: 50% !important;
+  }
+}
+html.soap-holo .appIn {
+  position: relative;
+  height: auto !important;
+  min-height: 168px;
+  padding: 12px 12px 48px !important;
+  background: #111920 !important;
+  border: 1px solid #263747 !important;
+  -webkit-border-radius: 3px !important;
+  border-radius: 3px !important;
+  -webkit-box-shadow: 0 2px 8px rgba(0, 0, 0, 0.22);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.22);
+  overflow: hidden !important;
+  -webkit-animation: sh-fade 0.2s ease-out both;
+  animation: sh-fade 0.2s ease-out both;
+}
+html.soap-holo .appIn:hover {
+  background: #131d26 !important;
+  border-color: #36556c !important;
+}
+html.soap-holo .appIcon {
+  float: left;
+  width: 58px !important;
+  height: 58px !important;
+  margin-right: 12px !important;
+}
+html.soap-holo .appIcon img {
+  width: 58px !important;
+  height: 58px !important;
+  background: #0b131a !important;
+  border: 1px solid #2e4355 !important;
+  -webkit-border-radius: 9px !important;
+  border-radius: 9px !important;
+  -webkit-box-shadow: 0 2px 7px rgba(0, 0, 0, 0.45);
+  box-shadow: 0 2px 7px rgba(0, 0, 0, 0.45);
+}
+html.soap-holo .appTitle {
+  display: block;
+  max-height: 2.6em !important;
+  margin: 0 0 2px;
+  color: #7fd0f0 !important;
+  font-family: Roboto, "Segoe UI", "Helvetica Neue", Arial, sans-serif !important;
+  font-size: 15px !important;
+  font-weight: 500 !important;
+  line-height: 1.3 !important;
+  text-decoration: none !important;
+  overflow: hidden;
+}
+html.soap-holo .appMeta {
+  height: auto !important;
+  max-height: 2.9em;
+  margin: 4px 0 8px !important;
+  color: #8196a8 !important;
+  font-family: Roboto, "Segoe UI", "Helvetica Neue", Arial, sans-serif !important;
+  font-size: 11.5px !important;
+  line-height: 1.4 !important;
+  overflow: hidden;
+}
+html.soap-holo .appDesc {
+  clear: both;
+  display: block;
+  height: 4.4em !important;
+  margin: 0 !important;
+  color: #b3c1ce !important;
+  font-family: Roboto, "Segoe UI", "Helvetica Neue", Arial, sans-serif !important;
+  font-size: 12.5px !important;
+  line-height: 1.45 !important;
+  overflow: hidden;
+}
+html.soap-holo .appAct {
+  position: absolute !important;
+  left: 12px !important;
+  right: 12px !important;
+  bottom: 10px !important;
+  display: block;
+}
+html.soap-holo .appAct a.dl {
+  display: inline-block !important;
+  margin: 0 !important;
+  padding: 7px 14px !important;
+  background: -webkit-gradient(linear, left top, left bottom, from(#4fc3f7), to(#29a9da)) !important;
+  background: linear-gradient(180deg, #4fc3f7 0%, #29a9da 100%) !important;
+  border: 1px solid #1b8fbd !important;
+  -webkit-border-radius: 2px !important;
+  border-radius: 2px !important;
+  color: #04161f !important;
+  font-family: Roboto, "Segoe UI", "Helvetica Neue", Arial, sans-serif !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.05em;
+  line-height: 1.25 !important;
+  text-decoration: none !important;
+  text-transform: uppercase;
+  -webkit-box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 1px 3px rgba(0, 0, 0, 0.4);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 1px 3px rgba(0, 0, 0, 0.4);
+}
+html.soap-holo .appAct a.dl:hover {
+  background: -webkit-gradient(linear, left top, left bottom, from(#66d0f7), to(#33b5e5)) !important;
+  background: linear-gradient(180deg, #66d0f7 0%, #33b5e5 100%) !important;
+  color: #04161f !important;
+}
+html.soap-holo .appAct a.more {
+  padding-bottom: 1px;
+  border-bottom: 1px dashed #3e5d72;
+  color: #7fb9d8 !important;
+  font-family: Roboto, "Segoe UI", "Helvetica Neue", Arial, sans-serif !important;
+  font-size: 11.5px !important;
+  text-decoration: none !important;
+}
+html.soap-holo #softPager {
+  display: block;
+  padding: 12px 0 6px !important;
+  text-align: center !important;
+}
+html.soap-holo #softPager a,
+html.soap-holo #softPager span {
+  display: inline-block;
+  min-width: 38px;
+  height: 38px;
+  margin: 0 !important;
+  padding: 0 11px !important;
+  background: #121a22 !important;
+  border: 1px solid #2a3c4c !important;
+  -webkit-border-radius: 2px !important;
+  border-radius: 2px !important;
+  color: #8fd4f2 !important;
+  font-family: Roboto, "Segoe UI", "Helvetica Neue", Arial, sans-serif !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  text-decoration: none !important;
+}
+html.soap-holo #softPager a.cur {
+  background: -webkit-gradient(linear, left top, left bottom, from(#4fc3f7), to(#29a9da)) !important;
+  background: linear-gradient(180deg, #4fc3f7 0%, #29a9da 100%) !important;
+  border-color: #1b8fbd !important;
+  color: #04161f !important;
+  font-weight: 700 !important;
+}
+html.soap-holo #softPager a:hover {
+  background: #1b2b39 !important;
+}
+html.soap-holo .softNote {
+  margin-top: 8px;
+  padding: 10px 2px 2px !important;
+  border-top: 1px solid #1b2833;
+  color: #7f93a5 !important;
+  font-family: Roboto, "Segoe UI", "Helvetica Neue", Arial, sans-serif !important;
+  font-size: 11.5px !important;
+  line-height: 1.6 !important;
+}
+
+/* ==========================================================================
+   5. ИНФОРМАЦИОННЫЕ СТРАНИЦЫ (about.html, help.html, adv.html и др.)
+   ========================================================================== */
+
+html.soap-holo .breadcrumbs-wrap {
+  padding: 8px 12px !important;
+  background: rgba(13, 20, 27, 0.72) !important;
+  border-bottom: 1px solid #1b2833 !important;
+  color: #8fa3b4 !important;
+  font-family: Roboto, "Segoe UI", "Helvetica Neue", Arial, sans-serif !important;
+  font-size: 11.5px !important;
+  line-height: 1.5 !important;
+}
+html.soap-holo .breadcrumbs-inner {
+  max-width: 740px !important;
+  margin: 0 auto !important;
+  padding: 0 !important;
+}
+html.soap-holo .breadcrumbs-inner a {
+  color: #6fb9dd !important;
+  text-decoration: none !important;
+}
+html.soap-holo .content-wrap {
+  width: 100% !important;
+  max-width: 760px !important;
+  margin: 0 auto !important;
+  padding: 14px 12px 10px !important;
+  background: transparent !important;
+  -webkit-box-sizing: border-box !important;
+  box-sizing: border-box !important;
+}
+html.soap-holo .page-title {
+  margin: 2px 0 14px !important;
+  padding: 2px 0 2px 11px !important;
+  border-left: 3px solid #33b5e5 !important;
+  color: #ffffff !important;
+  font-family: Roboto, "Segoe UI", "Helvetica Neue", Arial, sans-serif !important;
+  font-size: 21px !important;
+  font-weight: 400 !important;
+  line-height: 1.28 !important;
+  letter-spacing: 0 !important;
+}
+html.soap-holo .about-box,
+html.soap-holo .help-box {
+  background: transparent !important;
+  border: none !important;
+  -webkit-box-shadow: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+html.soap-holo .about-text,
+html.soap-holo .help-intro-text,
+html.soap-holo .info-card,
+html.soap-holo .contact-card,
+html.soap-holo .feature-item,
+html.soap-holo .faq-section {
+  background: #111920 !important;
+  border: 1px solid #263747 !important;
+  -webkit-border-radius: 3px !important;
+  border-radius: 3px !important;
+  -webkit-box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35) !important;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35) !important;
+  color: #b9c6d2 !important;
+  font-family: Roboto, "Segoe UI", "Helvetica Neue", Arial, sans-serif !important;
+  line-height: 1.65 !important;
+}
+html.soap-holo .about-text,
+html.soap-holo .help-intro-text {
+  margin: 0 0 12px !important;
+  padding: 14px !important;
+  font-size: 14px !important;
+}
+html.soap-holo .about-text p,
+html.soap-holo .help-intro-text p,
+html.soap-holo .faq-answer,
+html.soap-holo .info-card p,
+html.soap-holo .contact-card p {
+  color: #b9c6d2 !important;
+  font-family: Roboto, "Segoe UI", "Helvetica Neue", Arial, sans-serif !important;
+  font-size: 13.5px !important;
+  line-height: 1.65 !important;
+}
+html.soap-holo .about-text p[style*="color:#00468c"],
+html.soap-holo .about-text p[style*="color: #00468c"] {
+  color: #f0f6fb !important;
+  font-weight: 500 !important;
+}
+html.soap-holo .info-card,
+html.soap-holo .feature-item,
+html.soap-holo .contact-card {
+  padding: 13px 14px !important;
+  margin: 0 0 10px !important;
+  font-size: 13px !important;
+}
+html.soap-holo .features-grid,
+html.soap-holo .contacts-grid {
+  display: block;
+  margin: 0 0 12px !important;
+}
+html.soap-holo .features-grid > *,
+html.soap-holo .contacts-grid > * {
+  margin: 0 !important;
+  height: auto !important;
+}
+html.soap-holo .info-card h3,
+html.soap-holo .feature-item h3,
+html.soap-holo .contact-card h3,
+html.soap-holo .info-card h2,
+html.soap-holo .feature-item h2 {
+  margin: 0 0 6px !important;
+  color: #66d3f0 !important;
+  font-family: Roboto, "Segoe UI", "Helvetica Neue", Arial, sans-serif !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+html.soap-holo .info-card a,
+html.soap-holo .feature-item a,
+html.soap-holo .contact-card a,
+html.soap-holo .about-text a,
+html.soap-holo .help-intro-text a,
+html.soap-holo .faq-answer a {
+  color: #66d3f0 !important;
+  text-decoration: none !important;
+  border-bottom: 1px dashed rgba(102, 211, 240, 0.4);
+}
+html.soap-holo .faq-section {
+  padding: 0 !important;
+  overflow: hidden;
+}
+html.soap-holo .faq-section > h2,
+html.soap-holo .faq-section > h3 {
+  margin: 0 !important;
+  padding: 10px 12px 10px 10px !important;
+  background: -webkit-gradient(linear, left top, left bottom, from(#1d2a37), to(#16202b)) !important;
+  background: linear-gradient(180deg, #1d2a37 0%, #16202b 100%) !important;
+  border-bottom: 1px solid #2a3c4d !important;
+  border-left: 3px solid #33b5e5 !important;
+  color: #66d3f0 !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+html.soap-holo .faq-item {
+  background: transparent !important;
+  border: none !important;
+  border-bottom: 1px solid #1b2833 !important;
+  -webkit-border-radius: 0 !important;
+  border-radius: 0 !important;
+  margin: 0 !important;
+  overflow: visible !important;
+}
+html.soap-holo .faq-item:last-child {
+  border-bottom: none !important;
+}
+html.soap-holo .faq-question {
+  padding: 11px 14px !important;
+  background: transparent !important;
+  color: #e9f1f7 !important;
+  font-family: Roboto, "Segoe UI", "Helvetica Neue", Arial, sans-serif !important;
+  font-size: 13.5px !important;
+  font-weight: 500 !important;
+  line-height: 1.4 !important;
+}
+html.soap-holo .faq-answer {
+  padding: 0 14px 12px !important;
+  border-top: none !important;
+  background: transparent !important;
+}
+
+/* Универсальные «светлые» инлайн-блоки на служебных страницах */
+html.soap-holo[data-sh-page="info"] [style*="background:#f"],
+html.soap-holo[data-sh-page="info"] [style*="background: #f"],
+html.soap-holo[data-sh-page="other"] [style*="background:#f"],
+html.soap-holo[data-sh-page="other"] [style*="background: #f"] {
+  background: #111920 !important;
+  border-color: #263747 !important;
+  color: #b9c6d2 !important;
+}
+html.soap-holo[data-sh-page="info"] [style*="color:#00468c"],
+html.soap-holo[data-sh-page="other"] [style*="color:#00468c"],
+html.soap-holo[data-sh-page="info"] [style*="color: #00468c"],
+html.soap-holo[data-sh-page="other"] [style*="color: #00468c"] {
+  color: #66d3f0 !important;
+}
+
+/* Страницы входа/регистрации и прочие fallback-страницы */
+html.soap-holo[data-sh-page="other"] body {
+  max-width: 760px !important;
+  margin: 0 auto !important;
+  padding: 14px 12px 24px !important;
+}
+html.soap-holo[data-sh-page="other"] h1,
+html.soap-holo[data-sh-page="other"] h2,
+html.soap-holo[data-sh-page="other"] h3 {
+  color: #ffffff !important;
+  font-family: Roboto, "Segoe UI", "Helvetica Neue", Arial, sans-serif !important;
+  font-weight: 500 !important;
+}
+html.soap-holo[data-sh-page="other"] center,
+html.soap-holo[data-sh-page="other"] font {
+  color: #b9c6d2 !important;
+  font-family: Roboto, "Segoe UI", "Helvetica Neue", Arial, sans-serif !important;
+}
+
+/* ==========================================================================
+   Ручные исправления для старого WebKit (Android 2.3, WebKit 533).
+   Подключается в конец assets/holo/holo.css скриптом build_legacy_css.py.
+   Здесь flexbox/grid-раскладка исходного черновика заменена на table /
+   inline-block / float, а также исправлены контраст и вёрстка about/help.
+   ========================================================================== */
+
+/* --- Шрифт Roboto из встроенных ресурсов (отдаётся локальным прокси) ------ */
+@font-face {
+  font-family: 'Roboto';
+  font-style: normal;
+  font-weight: 400;
+  src: url('/__holo/asset/roboto-regular.ttf') format('truetype');
+}
+@font-face {
+  font-family: 'Roboto';
+  font-style: normal;
+  font-weight: 500;
+  src: url('/__holo/asset/roboto-medium.ttf') format('truetype');
+}
+@font-face {
+  font-family: 'Roboto';
+  font-style: normal;
+  font-weight: 700;
+  src: url('/__holo/asset/roboto-bold.ttf') format('truetype');
+}
+html.soap-holo body,
+html.soap-holo input,
+html.soap-holo button,
+html.soap-holo select,
+html.soap-holo textarea {
+  font-family: Roboto, "Droid Sans", "Helvetica Neue", Arial, sans-serif !important;
+}
+
+/* LunaStore убран из приложения (вкладка также вырезается из HTML в ядре). */
+html.soap-holo #tabLuna {
+  display: none !important;
+}
+
+/* --- Поиск: строка «поле + кнопка» (главная и soft.html) -----------------
+   <input> в старом WebKit плохо работает как table-cell, поэтому раскладка
+   через inline-block: поле 70%, кнопка 28%, зазор 2%. font-size:0 убирает
+   пробельный символ между элементами. */
+html.soap-holo .m-search-row,
+html.soap-holo #hdrSearch {
+  display: block !important;
+  width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  white-space: nowrap !important;
+  font-size: 0 !important;
+  overflow: hidden;
+}
+html.soap-holo .m-search-input,
+html.soap-holo #hdrSearch input[type="text"] {
+  display: inline-block !important;
+  width: 70% !important;
+  min-width: 0 !important;
+  margin: 0 2% 0 0 !important;
+  vertical-align: top !important;
+  -webkit-box-sizing: border-box !important;
+  box-sizing: border-box !important;
+}
+html.soap-holo .m-search-btn {
+  display: inline-block !important;
+  width: 28% !important;
+  margin: 0 !important;
+  padding: 0 2px !important;
+  vertical-align: top !important;
+  text-align: center !important;
+  white-space: nowrap !important;
+  -webkit-box-sizing: border-box !important;
+  box-sizing: border-box !important;
+}
+html.soap-holo #hdrSearch button {
+  display: inline-block !important;
+  width: 28% !important;
+  margin: 0 !important;
+  padding: 0 2px !important;
+  vertical-align: top !important;
+  text-align: center !important;
+  white-space: nowrap !important;
+  -webkit-box-sizing: border-box !important;
+  box-sizing: border-box !important;
+}
+html.soap-holo .m-search-input::-webkit-input-placeholder {
+  color: #8fa6b9 !important;
+  opacity: 1 !important;
+}
+
+/* --- Погода: два столбца (текущая погода + детали) ----------------------- */
+html.soap-holo .m-weather-box {
+  display: table !important;
+  width: 100% !important;
+  border-collapse: separate !important;
+  border-spacing: 12px 0 !important;
+  margin-left: -12px !important;
+  margin-right: -12px !important;
+}
+html.soap-holo .m-weather-current,
+html.soap-holo .m-weather-details {
+  display: table-cell !important;
+  vertical-align: middle !important;
+}
+html.soap-holo .m-weather-current {
+  width: 46% !important;
+  white-space: nowrap !important;
+}
+html.soap-holo .m-weather-details {
+  width: 54% !important;
+}
+html.soap-holo #m_w_icon {
+  display: inline-block !important;
+  width: 30px !important;
+  height: auto !important;
+  margin: 0 2px !important;
+  vertical-align: middle !important;
+}
+
+/* --- Курсы валют: бейдж, значение, изменение справа --------------------- */
+html.soap-holo .m-currency-row {
+  display: block !important;
+  overflow: hidden;
+  line-height: 28px !important;
+}
+html.soap-holo .m-currency-row b {
+  display: inline-block !important;
+  width: 24px !important;
+  height: 24px !important;
+  line-height: 22px !important;
+  margin-right: 8px !important;
+  text-align: center !important;
+  vertical-align: middle !important;
+}
+html.soap-holo .m-currency-delta-pos,
+html.soap-holo .m-currency-delta-neg {
+  float: right !important;
+  margin-left: 0 !important;
+  margin-top: 4px !important;
+  line-height: 18px !important;
+}
+
+/* --- Списки приложений и проектов на главной ---------------------------- */
+html.soap-holo .m-phone-apps {
+  display: block !important;
+}
+html.soap-holo .m-app-row a,
+html.soap-holo .m-projects-grid a {
+  display: block !important;
+  overflow: hidden;
+  -webkit-box-sizing: border-box !important;
+  box-sizing: border-box !important;
+}
+html.soap-holo .m-app-row img,
+html.soap-holo .m-projects-grid img {
+  float: left !important;
+}
+html.soap-holo .m-app-row a::after,
+html.soap-holo .m-projects-grid a::after {
+  float: right !important;
+  margin-left: 0 !important;
+  padding-left: 6px !important;
+}
+html.soap-holo .m-projects-grid td {
+  vertical-align: top !important;
+}
+
+/* --- Постраничная навигация поиска и софта ------------------------------ */
+html.soap-holo #pager,
+html.soap-holo #softPager {
+  display: block !important;
+  text-align: center !important;
+}
+html.soap-holo #pager a,
+html.soap-holo #pager b,
+html.soap-holo #softPager a,
+html.soap-holo #softPager span {
+  display: inline-block !important;
+  line-height: 36px !important;
+  text-align: center !important;
+  vertical-align: middle !important;
+  margin: 0 2px 6px !important;
+}
+
+/* --- Чат: порядок блоков «чат сверху, панели снизу» ---------------------- */
+html.soap-holo[data-sh-page="chat"] #wrap {
+  display: block !important;
+}
+html.soap-holo[data-sh-page="chat"] #layout,
+html.soap-holo[data-sh-page="soft"] #layout {
+  display: table !important;
+  width: 100% !important;
+  border-collapse: separate !important;
+  table-layout: auto !important;
+}
+html.soap-holo[data-sh-page="chat"] #main,
+html.soap-holo[data-sh-page="soft"] #main {
+  display: table-header-group !important;
+}
+html.soap-holo[data-sh-page="chat"] #side,
+html.soap-holo[data-sh-page="soft"] #side {
+  display: table-footer-group !important;
+  width: 100% !important;
+  margin-top: 10px !important;
+}
+html.soap-holo #nickInput {
+  width: 70% !important;
+  -webkit-box-sizing: border-box !important;
+  box-sizing: border-box !important;
+}
+html.soap-holo[data-sh-page="chat"] #log {
+  height: 320px !important;
+  min-height: 260px !important;
+  max-height: 420px !important;
+}
+html.soap-holo .roomList {
+  display: block !important;
+}
+html.soap-holo .roomList li {
+  display: inline-block !important;
+  margin: 0 6px 6px 0 !important;
+  vertical-align: top !important;
+}
+
+/* --- Софт: вкладки, категории, карточки ---------------------------------- */
+html.soap-holo #softTabs {
+  display: block !important;
+  overflow-x: auto !important;
+  overflow-y: hidden !important;
+  white-space: nowrap !important;
+}
+html.soap-holo #softTabs a {
+  display: inline-block !important;
+}
+html.soap-holo[data-sh-page="soft"] .box li a {
+  display: block !important;
+  overflow: hidden;
+}
+html.soap-holo[data-sh-page="soft"] .box li a span {
+  float: right !important;
+  margin-left: 8px !important;
+}
+html.soap-holo #softResults {
+  display: block !important;
+}
+html.soap-holo .appCard {
+  display: block !important;
+  width: 100% !important;
+  margin: 0 0 10px !important;
+}
+@media (min-width: 620px) {
+  html.soap-holo .appCard {
+    display: inline-block !important;
+    width: 50% !important;
+    vertical-align: top !important;
+    margin: 0 !important;
+  }
+}
+html.soap-holo .appAct {
+  display: block !important;
+}
+html.soap-holo .appAct a.more {
+  display: inline-block !important;
+  margin-left: 10px !important;
+  vertical-align: middle !important;
+}
+html.soap-holo .appTitle,
+html.soap-holo .appDesc {
+  display: block !important;
+}
+html.soap-holo .appTitle {
+  height: 2.6em !important;
+}
+
+/* --- Информационные страницы: about.html, help.html --------------------- */
+html.soap-holo h1.page-title {
+  border-bottom: 0 !important;
+  padding-bottom: 2px !important;
+}
+html.soap-holo .features-grid,
+html.soap-holo .contacts-grid {
+  display: block !important;
+}
+html.soap-holo .features-grid > *,
+html.soap-holo .contacts-grid > * {
+  display: block !important;
+  margin: 0 0 10px !important;
+  height: auto !important;
+}
+html.soap-holo .feature-item {
+  border-left: 3px solid #33b5e5 !important;
+}
+html.soap-holo .feature-item h2,
+html.soap-holo .feature-item h3,
+html.soap-holo .contact-card h2,
+html.soap-holo .contact-card h3,
+html.soap-holo .info-card h2,
+html.soap-holo .info-card h3 {
+  color: #66d3f0 !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.06em !important;
+  line-height: 1.4 !important;
+  text-transform: uppercase !important;
+}
+html.soap-holo .feature-item p,
+html.soap-holo .feature-item div,
+html.soap-holo .contact-card p {
+  color: #b9c6d2 !important;
+  font-size: 13px !important;
+  line-height: 1.55 !important;
+}
+html.soap-holo .contact-card {
+  border-left: 3px solid #33b5e5 !important;
+}
+html.soap-holo .contact-card a.btn-link {
+  display: inline-block !important;
+  margin-top: 4px !important;
+  padding: 5px 12px !important;
+  background: #16202b !important;
+  border: 1px solid #2c5368 !important;
+  border-radius: 2px !important;
+  color: #66d3f0 !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  line-height: 1.4 !important;
+  text-decoration: none !important;
+}
+html.soap-holo .contact-card a.btn-link:active {
+  background: #33b5e5 !important;
+  color: #04161f !important;
+}
+html.soap-holo .about-text h2,
+html.soap-holo .about-text h3,
+html.soap-holo .about-text p[style*="00468c"],
+html.soap-holo[data-sh-page="about"] .content-wrap h2,
+html.soap-holo[data-sh-page="about"] .content-wrap h3,
+html.soap-holo[data-sh-page="about"] .about-text [style*="00468c"] {
+  color: #66d3f0 !important;
+  font-family: Roboto, "Droid Sans", "Helvetica Neue", Arial, sans-serif !important;
+}
+html.soap-holo[data-sh-page="about"] .content-wrap > h2 {
+  margin: 18px 0 10px !important;
+  padding: 0 !important;
+  font-size: 15px !important;
+  font-weight: 500 !important;
+  line-height: 1.35 !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+}
+html.soap-holo .about-text h2 {
+  margin: 18px 0 8px !important;
+  padding: 0 !important;
+  font-size: 15px !important;
+  font-weight: 500 !important;
+  line-height: 1.35 !important;
+  text-transform: none !important;
+  letter-spacing: 0 !important;
+}
+html.soap-holo .about-text p[style*="font-size: 15px"] {
+  margin-top: 0 !important;
+  color: #eef5fb !important;
+  font-size: 14.5px !important;
+  line-height: 1.55 !important;
+}
+html.soap-holo .faq-section > h2[style*="00468c"] {
+  margin: 0 0 10px !important;
+  padding: 4px 0 4px 10px !important;
+  background: transparent !important;
+  border: none !important;
+  border-left: 3px solid #33b5e5 !important;
+  color: #66d3f0 !important;
+  font-size: 14px !important;
+  font-weight: 500 !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+}
+
+/* --- Плитка LarpKate Mobile в «Все проекты» (иконка 20x20 с закруглением) - */
+html.soap-holo .m-projects-grid a[href*="nekxd.fun"] img {
+  border-radius: 4px !important;
+  -webkit-border-radius: 4px !important;
+}
+/* В карточках софта кнопка «Скачать» обрабатывается приложением: показываем
+   её как активную кнопку Holo, а не как ссылку сайта. */
+html.soap-holo .appAct a.dl {
+  cursor: pointer !important;
+}
+
+/* --- Главная: прячем «Полную версию» (десктопный index.html) ------------- */
+html.soap-holo[data-sh-page="home"] .m-footer a[href^="index.html"] {
+  display: none !important;
+}
