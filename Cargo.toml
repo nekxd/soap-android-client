@@ -1,0 +1,38 @@
+[package]
+name = "soap"
+version = "2.5.0"
+edition = "2021"
+description = "Soap — клиент для soap.ynd.su: Android (2.3.3+), Windows XP и ядро на Rust"
+license = "MIT"
+publish = false
+
+[lib]
+name = "soap"
+crate-type = ["cdylib", "rlib"]
+
+[[bin]]
+name = "soap-server"
+path = "src/bin/soap-server.rs"
+
+[features]
+# Основной провайдер TLS — проверенный ring (armv7, arm64, x86, x86_64, Windows x64).
+default = ["tls-ring"]
+tls-ring = ["dep:ring", "rustls/ring"]
+# Чисто Rust-провайдер: armeabi (ARMv5TE) и Windows XP (i686) без ассемблера ring.
+tls-rustcrypto = ["dep:rustls-rustcrypto"]
+
+[dependencies]
+jni = { version = "0.21", default-features = false }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+rustls = { version = "0.23", default-features = false, features = ["std", "tls12", "logging"] }
+webpki-roots = "0.26"
+ring = { version = "0.17", optional = true }
+rustls-rustcrypto = { version = "0.1.0-pre.0", optional = true }
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+strip = true
+panic = "abort"
