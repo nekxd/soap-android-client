@@ -23,7 +23,21 @@ fn main() {
     let mut data_dir = std::env::temp_dir().join("soap-dev-data");
     let mut instance: Option<String> = None;
     let mut download: Option<String> = None;
-    let mut args = std::env::args().skip(1);
+    let mut dump: Option<String> = None;
+    let args_vec: Vec<String> = std::env::args().skip(1).collect();
+    if let Some(pos) = args_vec.iter().position(|a| a == "--dump") {
+        let url = args_vec.get(pos + 1).cloned().unwrap_or_else(|| "/m.html".to_string());
+        let inst = args_vec
+            .iter()
+            .position(|a| a == "--instance")
+            .and_then(|p| args_vec.get(p + 1).cloned())
+            .unwrap_or_else(|| "https://soap.ynd.su".to_string());
+        let inst = soap::core::normalize_instance(&inst).unwrap_or_else(|_| "https://soap.ynd.su".to_string());
+        let v = soap::jni_ui::load_page_for_desktop(&url, "http://127.0.0.1:1", &inst, env!("CARGO_PKG_VERSION"), "");
+        println!("{}", serde_json::to_string_pretty(&v).unwrap_or_else(|_| v.to_string()));
+        return;
+    }
+    let mut args = args_vec.into_iter();
     while let Some(arg) = args.next() {
         match arg.as_str() {
             "--port" | "-p" => {
