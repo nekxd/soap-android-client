@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Выбранная вкладка Holo: градиент + оранжевая полоса 2dp внизу (цвет сайта).
+     Вместо gravity/size (которые старый LayerDrawable мог игнорировать)
+     используем inset top=38dip при высоте вкладки 40dip. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:angle="270"
+                android:startColor="#ff304456"
+                android:endColor="#ff15212b" />
+        </shape>
+    </item>
+    <item android:top="38dip">
+        <shape android:shape="rectangle">
+            <solid android:color="#ffff8800" />
+        </shape>
+    </item>
+</layer-list>
