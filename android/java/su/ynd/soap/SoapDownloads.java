@@ -4,10 +4,13 @@ import android.app.Activity;
 import android.app.AlertDialog;
 import android.content.DialogInterface;
 import android.content.Intent;
+import android.content.pm.PackageManager;
 import android.graphics.Typeface;
 import android.net.Uri;
 import android.os.Build;
+import android.os.Environment;
 import android.os.Handler;
+import android.provider.Settings;
 import android.os.Looper;
 import android.view.View;
 import android.view.ViewGroup;
@@ -54,13 +57,81 @@ class SoapDownloads {
     // Папка загрузок и имена файлов
     // ------------------------------------------------------------------
 
-    File downloadsDir() {
-        File dir = new File(act.getFilesDir(), "downloads");
+    /** Можно ли писать в общую папку «Загрузки» (нужно для установщика на Android < 7). */
+    static boolean canWritePublic(android.content.Context ctx) {
+        try {
+            if (Build.VERSION.SDK_INT >= 23) {
+                return ctx.checkSelfPermission(android.Manifest.permission.WRITE_EXTERNAL_STORAGE)
+                        == PackageManager.PERMISSION_GRANTED;
+            }
+            return Environment.MEDIA_MOUNTED.equals(Environment.getExternalStorageState());
+        } catch (Throwable t) {
+            return false;
+        }
+    }
+
+    /**
+     * Папка загрузок. Приоритет:
+     *   1) общая /sdcard/Download/Soap — её читает системный установщик на Android 2.3–6;
+     *   2) /sdcard/Android/data/su.ynd.soap/files/Download/Soap — без разрешений на Android 4.4+;
+     *   3) приватная filesDir/downloads — запасной вариант.
+     */
+    static File downloadsDir(android.content.Context ctx) {
+        try {
+            File pub = new File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS), "Soap");
+            if (canWritePublic(ctx)) {
+                if (!pub.exists()) {
+                    //noinspection ResultOfMethodCallIgnored
+                    pub.mkdirs();
+                }
+                if (pub.isDirectory() && pub.canWrite()) {
+                    return pub;
+                }
+            }
+        } catch (Throwable ignored) {
+        }
+        try {
+            File ext = ctx.getExternalFilesDir(Environment.DIRECTORY_DOWNLOADS);
+            if (ext != null) {
+                File dir = new File(ext, "Soap");
+                if (!dir.exists()) {
+                    //noinspection ResultOfMethodCallIgnored
+                    dir.mkdirs();
+                }
+                if (dir.isDirectory() && dir.canWrite()) {
+                    return dir;
+                }
+            }
+        } catch (Throwable ignored) {
+        }
+        File dir = new File(ctx.getFilesDir(), "downloads");
         if (!dir.exists()) {
             //noinspection ResultOfMethodCallIgnored
             dir.mkdirs();
         }
         return dir;
+    }
+
+    File downloadsDir() {
+        return downloadsDir(act);
+    }
+
+    /** Все возможные папки загрузок (для списка и ContentProvider). */
+    static File[] candidateDirs(android.content.Context ctx) {
+        ArrayList<File> list = new ArrayList<File>();
+        try {
+            list.add(new File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS), "Soap"));
+        } catch (Throwable ignored) {
+        }
+        try {
+            File ext = ctx.getExternalFilesDir(Environment.DIRECTORY_DOWNLOADS);
+            if (ext != null) {
+                list.add(new File(ext, "Soap"));
+            }
+        } catch (Throwable ignored) {
+        }
+        list.add(new File(ctx.getFilesDir(), "downloads"));
+        return list.toArray(new File[0]);
     }
 
     static String sanitizeName(String title) {
@@ -102,11 +173,28 @@ class SoapDownloads {
         });
     }
 
-    void startDownload(String url, String title, String referer) {
+    private boolean storageAsked = false;
+
+    void startDownload(final String url, final String title, final String referer) {
         if (url == null || url.trim().length() == 0) {
             act.toastMsg("Пустая ссылка на скачивание");
             return;
         }
+        // На Android 6+ попросим доступ к общей папке «Загрузки» (не обязательно:
+        // при отказе скачаем в /sdcard/Android/data/.../Download/Soap).
+        if (Build.VERSION.SDK_INT >= 23 && !storageAsked && !canWritePublic(act) && act instanceof MainActivity) {
+            storageAsked = true;
+            ((MainActivity) act).requestStoragePermissionThen(new Runnable() {
+                public void run() {
+                    startDownloadNow(url, title, referer);
+                }
+            });
+            return;
+        }
+        startDownloadNow(url, title, referer);
+    }
+
+    private void startDownloadNow(String url, String title, String referer) {
         String urlTrim = url.trim();
         String origin = act.localOrigin();
         String inst = act.instanceOrigin();
@@ -446,8 +534,8 @@ class SoapDownloads {
             }, "soap-root-install").start();
         } else {
             try {
-                startInstallIntent(apk);
-                cb.onResult(true, "Установщик открыт");
+                boolean opened = startInstallIntent(apk);
+                cb.onResult(opened, opened ? "Установщик открыт" : "Нужно разрешить установку неизвестных приложений");
             } catch (Throwable t) {
                 cb.onResult(false, t.toString());
             }
@@ -465,7 +553,52 @@ class SoapDownloads {
         return o;
     }
 
-    private void startInstallIntent(File apk) {
+    /** Проверяет, что файл похож на APK (ZIP-магия PK\\x03\\x04). */
+    static boolean looksLikeApk(File apk) {
+        if (apk == null || !apk.isFile() || apk.length() < 1024) {
+            return false;
+        }
+        java.io.FileInputStream in = null;
+        try {
+            in = new java.io.FileInputStream(apk);
+            byte[] head = new byte[4];
+            int n = in.read(head);
+            return n == 4 && head[0] == 'P' && head[1] == 'K' && (head[2] == 3 || head[2] == 5 || head[2] == 7);
+        } catch (Throwable t) {
+            return false;
+        } finally {
+            if (in != null) {
+                try {
+                    in.close();
+                } catch (Throwable ignored) {
+                }
+            }
+        }
+    }
+
+    /**
+     * Открывает системный установщик APK.
+     * На Android 7+ file:// запрещён — отдаём файл через свой ContentProvider;
+     * на Android 8+ проверяем разрешение «Установка неизвестных приложений».
+     */
+    private boolean startInstallIntent(File apk) {
+        if (!looksLikeApk(apk)) {
+            throw new IllegalStateException("Файл повреждён или не является APK (" + apk.getName() + ")");
+        }
+        if (Build.VERSION.SDK_INT >= 26) {
+            try {
+                if (!act.getPackageManager().canRequestPackageInstalls()) {
+                    act.toastMsg("Разрешите установку из этого приложения и нажмите «Установить» ещё раз");
+                    Intent settingsIntent = new Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES,
+                            Uri.parse("package:" + act.getPackageName()));
+                    settingsIntent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                    act.startActivity(settingsIntent);
+                    return false;
+                }
+            } catch (Throwable ignored) {
+                // некоторые прошивки не имеют этого экрана — пробуем установить как обычно
+            }
+        }
         Intent intent = new Intent(Intent.ACTION_VIEW);
         Uri uri;
         if (Build.VERSION.SDK_INT >= 24) {
@@ -477,15 +610,23 @@ class SoapDownloads {
         intent.setDataAndType(uri, "application/vnd.android.package-archive");
         intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
         act.startActivity(intent);
+        return true;
     }
 
     /** Запускает `su -c pm install -r -d "<путь>"` с таймаутом, возвращает вывод. */
     private String runRootInstall(File apk) {
         Process process = null;
         try {
-            process = Runtime.getRuntime().exec(new String[]{
-                    "su", "-c", "pm install -r -d \"" + apk.getAbsolutePath() + "\""
-            });
+            String src = apk.getAbsolutePath();
+            if (src.indexOf('"') >= 0 || src.indexOf('$') >= 0 || src.indexOf('`') >= 0) {
+                return "Недопустимый путь к файлу: " + src;
+            }
+            // Копируем APK в /data/local/tmp: его читает и pm install, и системный
+            // установщик на любых прошивках (включая Android 2.3–6 с приватным filesDir).
+            String cmd = "cp \"" + src + "\" /data/local/tmp/soap_install.apk"
+                    + " && chmod 644 /data/local/tmp/soap_install.apk"
+                    + " && pm install -r -d /data/local/tmp/soap_install.apk";
+            process = Runtime.getRuntime().exec(new String[]{"su", "-c", cmd});
             final Process p = process;
             final StringBuilder out = new StringBuilder();
             Thread reader = new Thread(new Runnable() {
