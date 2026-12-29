@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="bg">#0a0e13</color>
+    <color name="holo_blue">#33b5e5</color>
+    <color name="holo_blue_light">#66d3f0</color>
+    <color name="brand_orange">#ff8800</color>
+    <color name="text_primary">#e8eef4</color>
+    <color name="text_secondary">#8fa3b4</color>
+    <color name="surface">#111920</color>
+    <color name="line">#263747</color>
+</resources>
