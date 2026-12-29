@@ -1,0 +1,393 @@
+/* ==========================================================================
+   Ручные исправления для старого WebKit (Android 2.3, WebKit 533).
+   Подключается в конец assets/holo/holo.css скриптом build_legacy_css.py.
+   Здесь flexbox/grid-раскладка исходного черновика заменена на table /
+   inline-block / float, а также исправлены контраст и вёрстка about/help.
+   ========================================================================== */
+
+/* --- Шрифт Roboto из встроенных ресурсов (отдаётся локальным прокси) ------ */
+@font-face {
+  font-family: 'Roboto';
+  font-style: normal;
+  font-weight: 400;
+  src: url('/__holo/asset/roboto-regular.ttf') format('truetype');
+}
+@font-face {
+  font-family: 'Roboto';
+  font-style: normal;
+  font-weight: 500;
+  src: url('/__holo/asset/roboto-medium.ttf') format('truetype');
+}
+@font-face {
+  font-family: 'Roboto';
+  font-style: normal;
+  font-weight: 700;
+  src: url('/__holo/asset/roboto-bold.ttf') format('truetype');
+}
+html.soap-holo body,
+html.soap-holo input,
+html.soap-holo button,
+html.soap-holo select,
+html.soap-holo textarea {
+  font-family: Roboto, "Droid Sans", "Helvetica Neue", Arial, sans-serif !important;
+}
+
+/* LunaStore убран из приложения (вкладка также вырезается из HTML в ядре). */
+html.soap-holo #tabLuna {
+  display: none !important;
+}
+
+/* --- Поиск: строка «поле + кнопка» (главная и soft.html) -----------------
+   <input> в старом WebKit плохо работает как table-cell, поэтому раскладка
+   через inline-block: поле 70%, кнопка 28%, зазор 2%. font-size:0 убирает
+   пробельный символ между элементами. */
+html.soap-holo .m-search-row,
+html.soap-holo #hdrSearch {
+  display: block !important;
+  width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  white-space: nowrap !important;
+  font-size: 0 !important;
+  overflow: hidden;
+}
+html.soap-holo .m-search-input,
+html.soap-holo #hdrSearch input[type="text"] {
+  display: inline-block !important;
+  width: 70% !important;
+  min-width: 0 !important;
+  margin: 0 2% 0 0 !important;
+  vertical-align: top !important;
+  -webkit-box-sizing: border-box !important;
+  box-sizing: border-box !important;
+}
+html.soap-holo .m-search-btn {
+  display: inline-block !important;
+  width: 28% !important;
+  margin: 0 !important;
+  padding: 0 2px !important;
+  vertical-align: top !important;
+  text-align: center !important;
+  white-space: nowrap !important;
+  -webkit-box-sizing: border-box !important;
+  box-sizing: border-box !important;
+}
+html.soap-holo #hdrSearch button {
+  display: inline-block !important;
+  width: 28% !important;
+  margin: 0 !important;
+  padding: 0 2px !important;
+  vertical-align: top !important;
+  text-align: center !important;
+  white-space: nowrap !important;
+  -webkit-box-sizing: border-box !important;
+  box-sizing: border-box !important;
+}
+html.soap-holo .m-search-input::-webkit-input-placeholder {
+  color: #8fa6b9 !important;
+  opacity: 1 !important;
+}
+
+/* --- Погода: два столбца (текущая погода + детали) ----------------------- */
+html.soap-holo .m-weather-box {
+  display: table !important;
+  width: 100% !important;
+  border-collapse: separate !important;
+  border-spacing: 12px 0 !important;
+  margin-left: -12px !important;
+  margin-right: -12px !important;
+}
+html.soap-holo .m-weather-current,
+html.soap-holo .m-weather-details {
+  display: table-cell !important;
+  vertical-align: middle !important;
+}
+html.soap-holo .m-weather-current {
+  width: 46% !important;
+  white-space: nowrap !important;
+}
+html.soap-holo .m-weather-details {
+  width: 54% !important;
+}
+html.soap-holo #m_w_icon {
+  display: inline-block !important;
+  width: 30px !important;
+  height: auto !important;
+  margin: 0 2px !important;
+  vertical-align: middle !important;
+}
+
+/* --- Курсы валют: бейдж, значение, изменение справа --------------------- */
+html.soap-holo .m-currency-row {
+  display: block !important;
+  overflow: hidden;
+  line-height: 28px !important;
+}
+html.soap-holo .m-currency-row b {
+  display: inline-block !important;
+  width: 24px !important;
+  height: 24px !important;
+  line-height: 22px !important;
+  margin-right: 8px !important;
+  text-align: center !important;
+  vertical-align: middle !important;
+}
+html.soap-holo .m-currency-delta-pos,
+html.soap-holo .m-currency-delta-neg {
+  float: right !important;
+  margin-left: 0 !important;
+  margin-top: 4px !important;
+  line-height: 18px !important;
+}
+
+/* --- Списки приложений и проектов на главной ---------------------------- */
+html.soap-holo .m-phone-apps {
+  display: block !important;
+}
+html.soap-holo .m-app-row a,
+html.soap-holo .m-projects-grid a {
+  display: block !important;
+  overflow: hidden;
+  -webkit-box-sizing: border-box !important;
+  box-sizing: border-box !important;
+}
+html.soap-holo .m-app-row img,
+html.soap-holo .m-projects-grid img {
+  float: left !important;
+}
+html.soap-holo .m-app-row a::after,
+html.soap-holo .m-projects-grid a::after {
+  float: right !important;
+  margin-left: 0 !important;
+  padding-left: 6px !important;
+}
+html.soap-holo .m-projects-grid td {
+  vertical-align: top !important;
+}
+
+/* --- Постраничная навигация поиска и софта ------------------------------ */
+html.soap-holo #pager,
+html.soap-holo #softPager {
+  display: block !important;
+  text-align: center !important;
+}
+html.soap-holo #pager a,
+html.soap-holo #pager b,
+html.soap-holo #softPager a,
+html.soap-holo #softPager span {
+  display: inline-block !important;
+  line-height: 36px !important;
+  text-align: center !important;
+  vertical-align: middle !important;
+  margin: 0 2px 6px !important;
+}
+
+/* --- Чат: порядок блоков «чат сверху, панели снизу» ---------------------- */
+html.soap-holo[data-sh-page="chat"] #wrap {
+  display: block !important;
+}
+html.soap-holo[data-sh-page="chat"] #layout,
+html.soap-holo[data-sh-page="soft"] #layout {
+  display: table !important;
+  width: 100% !important;
+  border-collapse: separate !important;
+  table-layout: auto !important;
+}
+html.soap-holo[data-sh-page="chat"] #main,
+html.soap-holo[data-sh-page="soft"] #main {
+  display: table-header-group !important;
+}
+html.soap-holo[data-sh-page="chat"] #side,
+html.soap-holo[data-sh-page="soft"] #side {
+  display: table-footer-group !important;
+  width: 100% !important;
+  margin-top: 10px !important;
+}
+html.soap-holo #nickInput {
+  width: 70% !important;
+  -webkit-box-sizing: border-box !important;
+  box-sizing: border-box !important;
+}
+html.soap-holo[data-sh-page="chat"] #log {
+  height: 320px !important;
+  min-height: 260px !important;
+  max-height: 420px !important;
+}
+html.soap-holo .roomList {
+  display: block !important;
+}
+html.soap-holo .roomList li {
+  display: inline-block !important;
+  margin: 0 6px 6px 0 !important;
+  vertical-align: top !important;
+}
+
+/* --- Софт: вкладки, категории, карточки ---------------------------------- */
+html.soap-holo #softTabs {
+  display: block !important;
+  overflow-x: auto !important;
+  overflow-y: hidden !important;
+  white-space: nowrap !important;
+}
+html.soap-holo #softTabs a {
+  display: inline-block !important;
+}
+html.soap-holo[data-sh-page="soft"] .box li a {
+  display: block !important;
+  overflow: hidden;
+}
+html.soap-holo[data-sh-page="soft"] .box li a span {
+  float: right !important;
+  margin-left: 8px !important;
+}
+html.soap-holo #softResults {
+  display: block !important;
+}
+html.soap-holo .appCard {
+  display: block !important;
+  width: 100% !important;
+  margin: 0 0 10px !important;
+}
+@media (min-width: 620px) {
+  html.soap-holo .appCard {
+    display: inline-block !important;
+    width: 50% !important;
+    vertical-align: top !important;
+    margin: 0 !important;
+  }
+}
+html.soap-holo .appAct {
+  display: block !important;
+}
+html.soap-holo .appAct a.more {
+  display: inline-block !important;
+  margin-left: 10px !important;
+  vertical-align: middle !important;
+}
+html.soap-holo .appTitle,
+html.soap-holo .appDesc {
+  display: block !important;
+}
+html.soap-holo .appTitle {
+  height: 2.6em !important;
+}
+
+/* --- Информационные страницы: about.html, help.html --------------------- */
+html.soap-holo h1.page-title {
+  border-bottom: 0 !important;
+  padding-bottom: 2px !important;
+}
+html.soap-holo .features-grid,
+html.soap-holo .contacts-grid {
+  display: block !important;
+}
+html.soap-holo .features-grid > *,
+html.soap-holo .contacts-grid > * {
+  display: block !important;
+  margin: 0 0 10px !important;
+  height: auto !important;
+}
+html.soap-holo .feature-item {
+  border-left: 3px solid #33b5e5 !important;
+}
+html.soap-holo .feature-item h2,
+html.soap-holo .feature-item h3,
+html.soap-holo .contact-card h2,
+html.soap-holo .contact-card h3,
+html.soap-holo .info-card h2,
+html.soap-holo .info-card h3 {
+  color: #66d3f0 !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.06em !important;
+  line-height: 1.4 !important;
+  text-transform: uppercase !important;
+}
+html.soap-holo .feature-item p,
+html.soap-holo .feature-item div,
+html.soap-holo .contact-card p {
+  color: #b9c6d2 !important;
+  font-size: 13px !important;
+  line-height: 1.55 !important;
+}
+html.soap-holo .contact-card {
+  border-left: 3px solid #33b5e5 !important;
+}
+html.soap-holo .contact-card a.btn-link {
+  display: inline-block !important;
+  margin-top: 4px !important;
+  padding: 5px 12px !important;
+  background: #16202b !important;
+  border: 1px solid #2c5368 !important;
+  border-radius: 2px !important;
+  color: #66d3f0 !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  line-height: 1.4 !important;
+  text-decoration: none !important;
+}
+html.soap-holo .contact-card a.btn-link:active {
+  background: #33b5e5 !important;
+  color: #04161f !important;
+}
+html.soap-holo .about-text h2,
+html.soap-holo .about-text h3,
+html.soap-holo .about-text p[style*="00468c"],
+html.soap-holo[data-sh-page="about"] .content-wrap h2,
+html.soap-holo[data-sh-page="about"] .content-wrap h3,
+html.soap-holo[data-sh-page="about"] .about-text [style*="00468c"] {
+  color: #66d3f0 !important;
+  font-family: Roboto, "Droid Sans", "Helvetica Neue", Arial, sans-serif !important;
+}
+html.soap-holo[data-sh-page="about"] .content-wrap > h2 {
+  margin: 18px 0 10px !important;
+  padding: 0 !important;
+  font-size: 15px !important;
+  font-weight: 500 !important;
+  line-height: 1.35 !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+}
+html.soap-holo .about-text h2 {
+  margin: 18px 0 8px !important;
+  padding: 0 !important;
+  font-size: 15px !important;
+  font-weight: 500 !important;
+  line-height: 1.35 !important;
+  text-transform: none !important;
+  letter-spacing: 0 !important;
+}
+html.soap-holo .about-text p[style*="font-size: 15px"] {
+  margin-top: 0 !important;
+  color: #eef5fb !important;
+  font-size: 14.5px !important;
+  line-height: 1.55 !important;
+}
+html.soap-holo .faq-section > h2[style*="00468c"] {
+  margin: 0 0 10px !important;
+  padding: 4px 0 4px 10px !important;
+  background: transparent !important;
+  border: none !important;
+  border-left: 3px solid #33b5e5 !important;
+  color: #66d3f0 !important;
+  font-size: 14px !important;
+  font-weight: 500 !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+}
+
+/* --- Плитка LarpKate Mobile в «Все проекты» (иконка 20x20 с закруглением) - */
+html.soap-holo .m-projects-grid a[href*="nekxd.fun"] img {
+  border-radius: 4px !important;
+  -webkit-border-radius: 4px !important;
+}
+/* В карточках софта кнопка «Скачать» обрабатывается приложением: показываем
+   её как активную кнопку Holo, а не как ссылку сайта. */
+html.soap-holo .appAct a.dl {
+  cursor: pointer !important;
+}
+
+/* --- Главная: прячем «Полную версию» (десктопный index.html) ------------- */
+html.soap-holo[data-sh-page="home"] .m-footer a[href^="index.html"] {
+  display: none !important;
+}
