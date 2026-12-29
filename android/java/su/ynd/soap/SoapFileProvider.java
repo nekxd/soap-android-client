@@ -55,9 +55,17 @@ public class SoapFileProvider extends ContentProvider {
                 || name.contains("..")) {
             throw new FileNotFoundException("bad name");
         }
-        File dir = new File(getContext().getFilesDir(), "downloads");
-        File file = new File(dir, name);
-        if (!file.exists() || !file.isFile()) {
+        // Ищем файл во всех папках загрузок (общая Download/Soap, внешняя
+        // Android/data/.../Download/Soap, приватная files/downloads).
+        File file = null;
+        for (File dir : SoapDownloads.candidateDirs(getContext())) {
+            File f = new File(dir, name);
+            if (f.exists() && f.isFile()) {
+                file = f;
+                break;
+            }
+        }
+        if (file == null) {
             throw new FileNotFoundException(name);
         }
         return ParcelFileDescriptor.open(file, ParcelFileDescriptor.MODE_READ_ONLY);
