@@ -43,6 +43,16 @@ JNI = [
     "Java_su_ynd_soap_MainActivity_nativeCancelDownload",
     "Java_su_ynd_soap_MainActivity_nativeReleaseDownload",
     "Java_su_ynd_soap_MainActivity_nativeFont",
+    "Java_su_ynd_soap_MainActivity_nativeLoadUrl",
+    "Java_su_ynd_soap_MainActivity_nativeAction",
+    "Java_su_ynd_soap_MainActivity_nativeChatLoad",
+    "Java_su_ynd_soap_MainActivity_nativeChatSend",
+    "Java_su_ynd_soap_MainActivity_nativeChatSetNick",
+    "Java_su_ynd_soap_MainActivity_nativeChatLogout",
+    "Java_su_ynd_soap_MainActivity_nativeSearch",
+    "Java_su_ynd_soap_MainActivity_nativeSoft",
+    "Java_su_ynd_soap_MainActivity_nativeResetUi",
+    "Java_su_ynd_soap_MainActivity_nativeUiInfo",
 ]
 
 
@@ -91,10 +101,13 @@ def main():
     dex = z.read("classes.dex") if "classes.dex" in names else b""
     # Маркеры классов в dex (UTF-8 строки пула): новый пакет и отсутствие старого.
     for cls in ("Lsu/ynd/soap/MainActivity;", "Lsu/ynd/soap/SoapDownloads;", "Lsu/ynd/soap/SoapSettings;",
-                "Lsu/ynd/soap/SoapFileProvider;", "Lsu/ynd/soap/SoapTypefaces;", "Lsu/ynd/soap/HoloBridge17;"):
+                "Lsu/ynd/soap/SoapFileProvider;", "Lsu/ynd/soap/SoapTypefaces;", "Lsu/ynd/soap/BlockRenderer;",
+                "Lsu/ynd/soap/ChatScreen;", "Lsu/ynd/soap/ImageLoader;", "Lsu/ynd/soap/Ui;"):
         check(cls.encode() in dex, "dex содержит класс " + cls)
     check(b"Lsu/ynd/soap/holo/" not in dex, "dex не содержит старый пакет su.ynd.soap.holo")
     check(b"libsoap.so" in dex, "Java загружает libsoap.so")
+    check(b"Landroid/webkit/WebView;" not in dex, "WebView НЕ используется (нативный UI)")
+    check(b"Lsu/ynd/soap/HoloBridge" not in dex, "JS-мост WebView удалён")
     for abi in ("armeabi-v7a", "arm64-v8a", "x86", "x86_64"):
         check(any(n.startswith("assets/zapret2/bin/%s/nfqws2" % abi) for n in names), "zapret2 nfqws2 для " + abi)
     check(any(n.startswith("assets/zapret2/lua/zapret-lib.lua") for n in names), "zapret2 lua/zapret-lib.lua")
@@ -144,8 +157,12 @@ def main():
         if abi == "armeabi-v7a":
             check(b"LarpKate Mobile" in data and b"nekxd.fun" in data, "патч сайта: LarpKate Mobile (nekxd.fun)")
             check(b"larpkate.png" in data and b"roboto-regular.ttf" in data, "встроенные ассеты: larpkate.png, roboto")
-            check(b"__holo/account.php" not in data and b"account.php" in data, "клиент аккаунта soap в ядре")
+            check(b"account.php" in data, "клиент аккаунта soap в ядре")
             check(b"Soap/" in data, "User-Agent Soap")
+            check(b"action=poll&room=" in data, "нативный клиент чата (chat.php poll)")
+            check(b"api/search" in data and b"api/soft" in data, "нативные поиск и каталог софта")
+            check(b"fetch/" in data and b"__holo/" in data, "прокси картинок /__holo/fetch/...")
+            check(b"api.open-meteo.com" in data and b"cbr-xml-daily.ru" in data, "погода и курсы валют в ядре")
 
     code, out = run(["cmd", "/c", os.path.join(BT, "apksigner.bat"), "verify", "--verbose", "--print-certs", APK])
     check(code == 0 and "Verifies" in out, "подпись apksigner: Verifies")
