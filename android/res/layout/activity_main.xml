@@ -104,7 +104,7 @@
             android:background="@color/brand_orange" />
     </LinearLayout>
 
-    <!-- Тонкий Holo-прогресс загрузки страницы -->
+    <!-- Тонкий Holo-прогресс загрузки -->
     <ProgressBar
         android:id="@+id/progress"
         style="?android:attr/progressBarStyleHorizontal"
@@ -114,12 +114,28 @@
         android:progressDrawable="@drawable/progress_holo"
         android:visibility="gone" />
 
-    <WebView
-        android:id="@+id/webview"
+    <!-- Контент: нативные страницы (ScrollView c блоками) или чат.
+         WebView в приложении не используется. -->
+    <FrameLayout
         android:layout_width="match_parent"
         android:layout_height="0dip"
-        android:layout_weight="1"
-        android:background="@color/bg" />
+        android:layout_weight="1">
+
+        <ScrollView
+            android:id="@+id/content"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:fillViewport="true"
+            android:background="@color/bg" />
+
+        <LinearLayout
+            android:id="@+id/chat_container"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="vertical"
+            android:background="@color/bg"
+            android:visibility="gone" />
+    </FrameLayout>
 
     <TextView
         android:id="@+id/fatal"
