@@ -98,23 +98,11 @@ def ensure_release(token):
         for r in releases:
             if r.get("tag_name") == TAG:
                 return r
-    body = (
-        "## Soap 2.5\n\n"
-        "- Пакет `su.ynd.soap`, версия 2.5 (versionCode 25), Android 2.3.3+ (minSdk 10), targetSdk 24\n"
-        "- ABI в одном APK: armeabi, armeabi-v7a, arm64-v8a, x86, x86_64\n"
-        "- Иконка приложения — зелёная «soap for Android», логотип в приложении — оранжевый @ в стиле сайта, шрифт Roboto\n"
-        "- Скачивание программ из «Софта» прямо в приложении (Rust-ядро: TLS, редиректы, прогресс, отмена)\n"
-        "- Тихая установка APK через root (su + pm install) — переключатель в настройках\n"
-        "- Настройки: своя инстанция soap (http/https) и вход в аккаунт soap\n"
-        "- LarpKate Mobile (nekxd.fun) вместо LegacyVK, LunaStore убран\n"
-        "- Для старых телефонов: WebView ↔ ядро по HTTP, TLS делает Rust\n\n"
-        "APK подписан отладочным ключом. Перед установкой разрешите установку из неизвестных источников.\n"
-    )
     code, res = api(token, "POST", "/repos/%s/%s/releases" % (OWNER, REPO), {
         "tag_name": TAG,
         "target_commitish": "main",
-        "name": "Soap 2.5",
-        "body": body,
+        "name": "Soap 2.5 (нативный UI без WebView)",
+        "body": release_body(),
         "draft": False,
         "prerelease": False,
     })
@@ -122,6 +110,23 @@ def ensure_release(token):
         print("Не удалось создать релиз:", code, res)
         return None
     return res
+
+
+def release_body():
+    return (
+        "## Soap 2.5 — нативный UI без WebView\n\n"
+        "- Пакет `su.ynd.soap`, версия 2.5 (versionCode 25), Android 2.3.3+ (minSdk 10), targetSdk 24\n"
+        "- ABI в одном APK: armeabi, armeabi-v7a, arm64-v8a, x86, x86_64\n"
+        "- **WebView убран**: нативный рендерер страниц (BlockRenderer), нативный чат (ChatScreen), нативный поиск и каталог «Софт»\n"
+        "- **Починена установка APK**: Download/Soap (общая папка), проверка ZIP-магии, content:// на Android 7+, разрешение «неизвестные источники» на Android 8+, root-установка через /data/local/tmp и pm install\n"
+        "- TLS-прокси в ядре (rustls + ring / rustls-rustcrypto), идея Krovatka / Wolfius\n"
+        "- Иконка приложения — зелёная «soap for Android», логотип в приложении — оранжевый @ в стиле сайта, шрифт Roboto\n"
+        "- Скачивание программ из «Софта» прямо в приложении (Rust-ядро: TLS, редиректы, прогресс, отмена)\n"
+        "- Тихая установка APK через root (su + pm install) — переключатель в настройках\n"
+        "- Настройки: своя инстанция soap (http/https) и вход в аккаунт soap\n"
+        "- LarpKate Mobile (nekxd.fun) вместо LegacyVK, LunaStore убран, zapret2 для РФ\n\n"
+        "APK подписан отладочным ключом. Перед установкой разрешите установку из неизвестных источников.\n"
+    )
 
 
 def upload_asset(token, release, path, name, content_type):
@@ -180,6 +185,16 @@ def main():
         if not release:
             return 1
         print("Релиз:", release.get("html_url"))
+        # Обновляем описание и заменяем APK (старый ассет удаляем).
+        try:
+            api(token, "PATCH", "/repos/%s/%s/releases/%s" % (OWNER, REPO, release["id"]), {
+                "body": release_body(), "name": "Soap 2.5 (нативный UI без WebView)",
+            })
+            for a in release.get("assets", []):
+                if a.get("name") == "Soap-2.5.apk":
+                    api(token, "DELETE", "/repos/%s/%s/releases/assets/%s" % (OWNER, REPO, a["id"]))
+        except Exception as e:
+            print("Не удалось обновить описание/удалить старый APK:", e)
         apk = os.path.join(ROOT, "dist", "Soap-2.5.apk")
         code, res = upload_asset(token, release, apk, "Soap-2.5.apk", "application/vnd.android.package-archive")
         if code not in (200, 201):
