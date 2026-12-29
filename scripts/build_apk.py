@@ -203,13 +203,17 @@ def build_apk(skip_native):
     log("== d8")
     dex_dir = os.path.join(STAGING, "dex")
     os.makedirs(dex_dir, exist_ok=True)
-    class_files = []
-    for root_dir, _dirs, files in os.walk(classes_dir):
-        for f in files:
-            if f.endswith(".class"):
-                class_files.append(os.path.join(root_dir, f))
+    # На Windows d8.bat не переваривает длинный список .class (лимит cmd.exe
+    # ~8 КБ), поэтому упаковываем классы в classes.jar и передаём один файл.
+    classes_jar = os.path.join(STAGING, "classes.jar")
+    with zipfile.ZipFile(classes_jar, "w", zipfile.ZIP_DEFLATED) as zf:
+        for root_dir, _dirs, files in os.walk(classes_dir):
+            for f in files:
+                if f.endswith(".class"):
+                    full = os.path.join(root_dir, f)
+                    zf.write(full, os.path.relpath(full, classes_dir).replace("\\", "/"))
     d8_cmd = ["cmd", "/c", os.path.join(BUILD_TOOLS, "d8.bat"), "--release", "--min-api", "10",
-              "--lib", ANDROID_JAR, "--output", dex_dir] + class_files
+              "--lib", ANDROID_JAR, "--output", dex_dir, classes_jar]
     run(d8_cmd, cwd=ROOT)
     dex_path = os.path.join(dex_dir, "classes.dex")
     if not os.path.exists(dex_path):
