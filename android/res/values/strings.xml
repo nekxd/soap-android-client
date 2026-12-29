@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Soap</string>
+    <string name="tab_home">ГЛАВНАЯ</string>
+    <string name="tab_search">ПОИСК</string>
+    <string name="tab_chat">ЧАТ</string>
+    <string name="tab_soft">СОФТ</string>
+    <string name="menu">Меню</string>
+    <string name="logo">Soap</string>
+</resources>
