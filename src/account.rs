@@ -12,24 +12,26 @@ use crate::tls;
 use serde_json::Value;
 use std::collections::BTreeMap;
 
+/// URL-кодирование компонента (application/x-www-form-urlencoded).
+pub fn encode(s: &str) -> String {
+    let mut out = String::with_capacity(s.len() * 3);
+    for b in s.bytes() {
+        match b {
+            b'A'..=b'Z' | b'a'..=b'z' | b'0'..=b'9' | b'-' | b'_' | b'.' | b'~' => {
+                out.push(b as char)
+            }
+            b' ' => out.push('+'),
+            _ => out.push_str(&format!("%{b:02X}")),
+        }
+    }
+    out
+}
+
 /// Параметры формы `application/x-www-form-urlencoded`.
 fn form_encode(pairs: &[(&str, &str)]) -> String {
-    fn enc(s: &str) -> String {
-        let mut out = String::with_capacity(s.len() * 3);
-        for b in s.bytes() {
-            match b {
-                b'A'..=b'Z' | b'a'..=b'z' | b'0'..=b'9' | b'-' | b'_' | b'.' | b'~' => {
-                    out.push(b as char)
-                }
-                b' ' => out.push('+'),
-                _ => out.push_str(&format!("%{b:02X}")),
-            }
-        }
-        out
-    }
     pairs
         .iter()
-        .map(|(k, v)| format!("{}={}", enc(k), enc(v)))
+        .map(|(k, v)| format!("{}={}", encode(k), encode(v)))
         .collect::<Vec<_>>()
         .join("&")
 }
@@ -192,6 +194,45 @@ pub fn login(instance_origin: &str, login_name: &str, password: &str) -> Result<
         nick,
         cookie,
     })
+}
+
+/// Регистрирует новый аккаунт (`action=register`) и сразу выполняет вход.
+pub fn register(
+    instance_origin: &str,
+    login_name: &str,
+    password: &str,
+    nick: &str,
+) -> Result<AccountSession, String> {
+    let login_name = login_name.trim();
+    let nick = nick.trim();
+    if login_name.is_empty() || password.is_empty() || nick.is_empty() {
+        return Err("Заполните логин, пароль и ник".to_string());
+    }
+    let url = account_url(instance_origin, "")?;
+    let body = form_encode(&[
+        ("action", "register"),
+        ("login", login_name),
+        ("password", password),
+        ("nick", nick),
+    ]);
+    let mut headers = base_headers(instance_origin, None);
+    headers.push((
+        "Content-Type".to_string(),
+        "application/x-www-form-urlencoded; charset=UTF-8".to_string(),
+    ));
+    let resp = tls::fetch(&url, "POST", &headers, body.as_bytes()).map_err(|e| {
+        format!("Нет связи с сервером ({}). Проверьте подключение и адрес инстанции.", e.kind())
+    })?;
+    let json = json_body(&resp)?;
+    if json["ok"] != Value::Bool(true) {
+        let message = json
+            .get("error")
+            .and_then(|v| v.as_str())
+            .filter(|s| !s.is_empty())
+            .unwrap_or("Не удалось зарегистрироваться");
+        return Err(message.to_string());
+    }
+    login(instance_origin, login_name, password)
 }
 
 /// Выполняет выход: POST account.php action=logout с текущей cookie.
